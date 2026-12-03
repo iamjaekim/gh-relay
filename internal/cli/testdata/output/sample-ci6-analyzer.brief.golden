@@ -1,0 +1,9 @@
+FAILED  fixture/sample-ci6-analyzer @ 0000000
+  ✗ CI #6 (push, failure)  https://github.com/acme/notes/actions/runs/9100000006
+
+  evidence [high] error • The type 'dynamic' used in the 'for' loop must implement 'Iterable' • lib/services/sync_service.dart:61:34 • for_in_of_invalid_type
+    at   Mobile (analyze, test) › Analyze (errors fail, warnings/infos reported), step log line 23
+    why  the analyzer's error in the failed step
+    also 46 issues found. (ran in 18.2s)
+    ignored: CI result (no diagnostics of its own; it fails because other jobs failed)
+    1 other candidate lines; see `gh relay logs 9100000006`

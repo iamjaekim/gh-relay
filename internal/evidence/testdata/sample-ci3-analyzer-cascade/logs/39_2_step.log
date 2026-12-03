@@ -1,0 +1,8 @@
+##[group]Run echo "One or more CI jobs failed or were cancelled."
+echo "One or more CI jobs failed or were cancelled."
+exit 1
+shell: /usr/bin/bash -e {0}
+env:
+##[endgroup]
+One or more CI jobs failed or were cancelled.
+##[error]Process completed with exit code 1.

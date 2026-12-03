@@ -1,0 +1,86 @@
+{
+  "run": {
+    "id": 45939866843,
+    "run_number": 4,
+    "attempt": 1,
+    "workflow": "CI",
+    "event": "",
+    "status": "completed",
+    "conclusion": "failure",
+    "head_sha": "",
+    "url": "",
+    "created_at": "0001-01-01T00:00:00Z"
+  },
+  "jobs": [
+    {
+      "id": 140311454215,
+      "run_id": 45939866843,
+      "attempt": 1,
+      "name": "Check (gofmt, vet, test, build)",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/iamjaekim/gh-relay/actions/runs/45939866843/job/140311454215",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Check",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "number": 5,
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 9,
+          "name": "Post Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 10,
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "started_at": "2026-11-27T04:25:38Z",
+      "completed_at": "2026-11-27T04:26:21Z"
+    }
+  ],
+  "logs": [
+    {
+      "source": "step",
+      "job_id": 140311454215,
+      "step": 4,
+      "complete": true
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,8 @@
+FAILED  fixture/sample-dependabot123 @ 0000000
+  ✗ npm_and_yarn in /api for axios #123 (dynamic, failure)  https://github.com/acme/notes/actions/runs/9100000123
+
+  evidence [low] Dependabot encountered an error performing the update
+    at   Dependabot › Run Dependabot, step log line 67
+    why  error annotation in the failed step; the tool says the details are outside this log
+    details: https://github.com/acme/notes/network/updates/1000001
+    1 other candidate lines; see `gh relay logs 9100000123`

@@ -1,0 +1,230 @@
+##[group]Run flutter analyze --no-fatal-infos --no-fatal-warnings 2>&1 | tee -a ../ci-mobile.log
+flutter analyze --no-fatal-infos --no-fatal-warnings 2>&1 | tee -a ../ci-mobile.log
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  FLUTTER_VERSION: 3.38.x
+  FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.38.10-x64/flutter
+  PUB_CACHE: /home/runner/.pub-cache
+##[endgroup]
+Analyzing mobile...                                             
+
+   info • Angle brackets will be interpreted as HTML • lib/core/config/app_config.dart:19:49 • unintended_html_in_doc_comment
+  error • The getter 'hasSeenWelcome' isn't defined for the type 'SettingsModel' • lib/core/navigation/app_router.dart:87:43 • undefined_getter
+  error • The getter 'hasSeenWelcome' isn't defined for the type 'SettingsModel' • lib/core/navigation/app_router.dart:96:41 • undefined_getter
+warning • The name kDebugMode is shown, but isn't used • lib/core/network/api_client.dart:5:55 • unused_shown_name
+  error • Target of URI doesn't exist: 'package:notes_app/models/note_model.freezed.dart' • lib/models/note_model.dart:5:6 • uri_does_not_exist
+  error • Target of URI hasn't been generated: 'package:notes_app/models/note_model.g.dart' • lib/models/note_model.dart:6:6 • uri_has_not_been_generated
+  error • The name '_NoteModel' isn't a type and can't be used in a redirected constructor • lib/models/note_model.dart:40:8 • redirect_to_non_class
+  error • The method '_$NoteModelFromJson' isn't defined for the type 'NoteModel' • lib/models/note_model.dart:43:7 • undefined_method
+  error • The name '_NoteModel1' isn't a type and can't be used in a redirected constructor • lib/models/note_model.dart:60:8 • redirect_to_non_class
+  error • The method '_$NoteModel1FromJson' isn't defined for the type 'NoteModel' • lib/models/note_model.dart:63:7 • undefined_method
+  error • The name '_NoteModel2' isn't a type and can't be used in a redirected constructor • lib/models/note_model.dart:80:8 • redirect_to_non_class
+  error • The method '_$NoteModel2FromJson' isn't defined for the type 'NoteModel' • lib/models/note_model.dart:83:7 • undefined_method
+  error • Target of URI doesn't exist: 'package:notes_app/models/folder_model.freezed.dart' • lib/models/folder_model.dart:5:6 • uri_does_not_exist
+  error • Target of URI hasn't been generated: 'package:notes_app/models/folder_model.g.dart' • lib/models/folder_model.dart:6:6 • uri_has_not_been_generated
+  error • The name '_FolderModel' isn't a type and can't be used in a redirected constructor • lib/models/folder_model.dart:40:8 • redirect_to_non_class
+  error • The method '_$FolderModelFromJson' isn't defined for the type 'FolderModel' • lib/models/folder_model.dart:43:7 • undefined_method
+  error • The name '_FolderModel1' isn't a type and can't be used in a redirected constructor • lib/models/folder_model.dart:60:8 • redirect_to_non_class
+  error • The method '_$FolderModel1FromJson' isn't defined for the type 'FolderModel' • lib/models/folder_model.dart:63:7 • undefined_method
+  error • The name '_FolderModel2' isn't a type and can't be used in a redirected constructor • lib/models/folder_model.dart:80:8 • redirect_to_non_class
+  error • The method '_$FolderModel2FromJson' isn't defined for the type 'FolderModel' • lib/models/folder_model.dart:83:7 • undefined_method
+  error • Target of URI doesn't exist: 'package:notes_app/models/tag_model.freezed.dart' • lib/models/tag_model.dart:5:6 • uri_does_not_exist
+  error • Target of URI hasn't been generated: 'package:notes_app/models/tag_model.g.dart' • lib/models/tag_model.dart:6:6 • uri_has_not_been_generated
+  error • The name '_TagModel' isn't a type and can't be used in a redirected constructor • lib/models/tag_model.dart:40:8 • redirect_to_non_class
+  error • The method '_$TagModelFromJson' isn't defined for the type 'TagModel' • lib/models/tag_model.dart:43:7 • undefined_method
+  error • The name '_TagModel1' isn't a type and can't be used in a redirected constructor • lib/models/tag_model.dart:60:8 • redirect_to_non_class
+  error • The method '_$TagModel1FromJson' isn't defined for the type 'TagModel' • lib/models/tag_model.dart:63:7 • undefined_method
+  error • The name '_TagModel2' isn't a type and can't be used in a redirected constructor • lib/models/tag_model.dart:80:8 • redirect_to_non_class
+  error • The method '_$TagModel2FromJson' isn't defined for the type 'TagModel' • lib/models/tag_model.dart:83:7 • undefined_method
+  error • Target of URI doesn't exist: 'package:notes_app/models/settings_model.freezed.dart' • lib/models/settings_model.dart:5:6 • uri_does_not_exist
+  error • Target of URI hasn't been generated: 'package:notes_app/models/settings_model.g.dart' • lib/models/settings_model.dart:6:6 • uri_has_not_been_generated
+  error • The name '_SettingsModel' isn't a type and can't be used in a redirected constructor • lib/models/settings_model.dart:40:8 • redirect_to_non_class
+  error • The method '_$SettingsModelFromJson' isn't defined for the type 'SettingsModel' • lib/models/settings_model.dart:43:7 • undefined_method
+  error • The name '_SettingsModel1' isn't a type and can't be used in a redirected constructor • lib/models/settings_model.dart:60:8 • redirect_to_non_class
+  error • The method '_$SettingsModel1FromJson' isn't defined for the type 'SettingsModel' • lib/models/settings_model.dart:63:7 • undefined_method
+  error • The name '_SettingsModel2' isn't a type and can't be used in a redirected constructor • lib/models/settings_model.dart:80:8 • redirect_to_non_class
+  error • The method '_$SettingsModel2FromJson' isn't defined for the type 'SettingsModel' • lib/models/settings_model.dart:83:7 • undefined_method
+  error • Target of URI doesn't exist: 'package:notes_app/models/account_model.freezed.dart' • lib/models/account_model.dart:5:6 • uri_does_not_exist
+  error • Target of URI hasn't been generated: 'package:notes_app/models/account_model.g.dart' • lib/models/account_model.dart:6:6 • uri_has_not_been_generated
+  error • The name '_AccountModel' isn't a type and can't be used in a redirected constructor • lib/models/account_model.dart:40:8 • redirect_to_non_class
+  error • The method '_$AccountModelFromJson' isn't defined for the type 'AccountModel' • lib/models/account_model.dart:43:7 • undefined_method
+  error • The name '_AccountModel1' isn't a type and can't be used in a redirected constructor • lib/models/account_model.dart:60:8 • redirect_to_non_class
+  error • The method '_$AccountModel1FromJson' isn't defined for the type 'AccountModel' • lib/models/account_model.dart:63:7 • undefined_method
+  error • The name '_AccountModel2' isn't a type and can't be used in a redirected constructor • lib/models/account_model.dart:80:8 • redirect_to_non_class
+  error • The method '_$AccountModel2FromJson' isn't defined for the type 'AccountModel' • lib/models/account_model.dart:83:7 • undefined_method
+  error • Target of URI doesn't exist: 'package:notes_app/models/reminder_model.freezed.dart' • lib/models/reminder_model.dart:5:6 • uri_does_not_exist
+  error • The name '_ReminderModel' isn't a type and can't be used in a redirected constructor • lib/models/reminder_model.dart:40:8 • redirect_to_non_class
+  error • The method '_$ReminderModelFromJson' isn't defined for the type 'ReminderModel' • lib/models/reminder_model.dart:43:7 • undefined_method
+  error • The name '_ReminderModel1' isn't a type and can't be used in a redirected constructor • lib/models/reminder_model.dart:60:8 • redirect_to_non_class
+  error • The method '_$ReminderModel1FromJson' isn't defined for the type 'ReminderModel' • lib/models/reminder_model.dart:63:7 • undefined_method
+  error • The name '_ReminderModel2' isn't a type and can't be used in a redirected constructor • lib/models/reminder_model.dart:80:8 • redirect_to_non_class
+  error • The method '_$ReminderModel2FromJson' isn't defined for the type 'ReminderModel' • lib/models/reminder_model.dart:83:7 • undefined_method
+  error • The getter 'id' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:30:10 • undefined_getter
+  error • Undefined name 'noteProvider' • lib/screens/home/home_screen.dart:31:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:31:11 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:32:12 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:33:13 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:34:14 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:35:15 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:36:16 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:37:17 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:38:18 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:39:19 • undefined_getter
+  error • The getter 'id' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:40:20 • undefined_getter
+  error • Undefined name 'accountProvider' • lib/screens/tags/tag_screen.dart:41:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:41:21 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:42:22 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:43:23 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:44:24 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:45:25 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:46:26 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:47:27 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:48:28 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:49:29 • undefined_getter
+  error • The getter 'id' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:50:30 • undefined_getter
+  error • Undefined name 'tagProvider' • lib/screens/folders/folder_list_screen.dart:51:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:51:31 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:52:32 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:53:33 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:54:34 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:55:35 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:56:36 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:57:37 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:58:38 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:59:39 • undefined_getter
+  error • The getter 'id' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:60:40 • undefined_getter
+  error • Undefined name 'noteProvider' • lib/screens/home/home_screen.dart:61:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:61:41 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:62:42 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:63:43 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:64:44 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:65:45 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:66:46 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:67:47 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:68:48 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:69:49 • undefined_getter
+  error • The getter 'id' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:70:10 • undefined_getter
+  error • Undefined name 'accountProvider' • lib/screens/tags/tag_screen.dart:71:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:71:11 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:72:12 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:73:13 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:74:14 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:75:15 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:76:16 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:77:17 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:78:18 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:79:19 • undefined_getter
+  error • The getter 'id' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:80:20 • undefined_getter
+  error • Undefined name 'tagProvider' • lib/screens/folders/folder_list_screen.dart:81:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:81:21 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:82:22 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:83:23 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:84:24 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:85:25 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:86:26 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:87:27 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:88:28 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:89:29 • undefined_getter
+  error • The getter 'id' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:90:30 • undefined_getter
+  error • Undefined name 'noteProvider' • lib/screens/home/home_screen.dart:91:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:91:31 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:92:32 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:93:33 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:94:34 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:95:35 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:96:36 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:97:37 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:98:38 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:99:39 • undefined_getter
+  error • The getter 'id' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:100:40 • undefined_getter
+  error • Undefined name 'accountProvider' • lib/screens/tags/tag_screen.dart:101:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:101:41 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:102:42 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:103:43 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:104:44 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:105:45 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:106:46 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:107:47 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:108:48 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:109:49 • undefined_getter
+  error • The getter 'id' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:110:10 • undefined_getter
+  error • Undefined name 'tagProvider' • lib/screens/folders/folder_list_screen.dart:111:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:111:11 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:112:12 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:113:13 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:114:14 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:115:15 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:116:16 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:117:17 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:118:18 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:119:19 • undefined_getter
+  error • The getter 'id' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:120:20 • undefined_getter
+  error • Undefined name 'noteProvider' • lib/screens/home/home_screen.dart:121:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:121:21 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:122:22 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:123:23 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:124:24 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:125:25 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:126:26 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:127:27 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:128:28 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:129:29 • undefined_getter
+  error • The getter 'id' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:130:30 • undefined_getter
+  error • Undefined name 'accountProvider' • lib/screens/tags/tag_screen.dart:131:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:131:31 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:132:32 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:133:33 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:134:34 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:135:35 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:136:36 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:137:37 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:138:38 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:139:39 • undefined_getter
+  error • The getter 'id' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:140:40 • undefined_getter
+  error • Undefined name 'tagProvider' • lib/screens/folders/folder_list_screen.dart:141:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:141:41 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:142:42 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:143:43 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:144:44 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:145:45 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:146:46 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:147:47 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:148:48 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:149:49 • undefined_getter
+  error • The getter 'id' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:150:10 • undefined_getter
+  error • Undefined name 'noteProvider' • lib/screens/home/home_screen.dart:151:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:151:11 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:152:12 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:153:13 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:154:14 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:155:15 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:156:16 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:157:17 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:158:18 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:159:19 • undefined_getter
+  error • The getter 'id' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:160:20 • undefined_getter
+  error • Undefined name 'accountProvider' • lib/screens/tags/tag_screen.dart:161:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:161:21 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:162:22 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:163:23 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:164:24 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:165:25 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:166:26 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:167:27 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:168:28 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:169:29 • undefined_getter
+  error • The getter 'id' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:170:30 • undefined_getter
+  error • Undefined name 'tagProvider' • lib/screens/folders/folder_list_screen.dart:171:9 • undefined_identifier
+  error • The getter 'title' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:171:31 • undefined_getter
+  error • The getter 'body' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:172:32 • undefined_getter
+  error • The getter 'createdAt' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:173:33 • undefined_getter
+  error • The getter 'updatedAt' isn't defined for the type 'NoteModel' • lib/screens/home/home_screen.dart:174:34 • undefined_getter
+  error • The getter 'folderId' isn't defined for the type 'FolderModel' • lib/screens/editor/editor_screen.dart:175:35 • undefined_getter
+  error • The getter 'pinned' isn't defined for the type 'TagModel' • lib/screens/folders/folder_list_screen.dart:176:36 • undefined_getter
+  error • The getter 'tags' isn't defined for the type 'SettingsModel' • lib/screens/settings/settings_screen.dart:177:37 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'AccountModel' • lib/screens/tags/tag_screen.dart:178:38 • undefined_getter
+  error • The getter 'archived' isn't defined for the type 'ReminderModel' • lib/screens/reminders/reminder_screen.dart:179:39 • undefined_getter
+warning • The asset directory 'assets/icons/' doesn't exist • pubspec.yaml:80:7 • asset_directory_does_not_exist
+
+217 issues found. (ran in 20.4s)
+##[error]Process completed with exit code 1.

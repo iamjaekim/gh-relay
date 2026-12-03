@@ -1,0 +1,10 @@
+FAILED  fixture/sample-ci30-jest-mongo @ 0000000
+  ✗ CI #30 (push, failure)  https://github.com/acme/notes/actions/runs/9100000030
+
+  evidence [medium] MongoServerSelectionError: Missing required sub-document 'driver' in the client metadata document
+    at   API (lint, build, test) › Test, step log line 11
+    why  first error in the failed step; every test failed (35/35), so a shared setup error is more likely than one test
+    also [cause]: MongoServerError: Missing required sub-document 'driver' in the client metadata document
+    also Tests:       35 failed, 35 total
+    ignored: CI result (no diagnostics of its own; it fails because other jobs failed)
+    30 other candidate lines; see `gh relay logs 9100000030`

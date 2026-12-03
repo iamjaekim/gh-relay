@@ -1,0 +1,96 @@
+{
+  "schema_version": "0.1",
+  "target": {
+    "host": "github.com",
+    "owner": "fixture",
+    "repo": "gh-relay-go-test-failure",
+    "sha": "",
+    "source": "run_id",
+    "local": {
+      "in_repo": false,
+      "detached": false,
+      "dirty": false,
+      "unpushed": false,
+      "skip_ci": false
+    }
+  },
+  "verdict": "failed",
+  "runs": [
+    {
+      "id": 45939866843,
+      "run_number": 4,
+      "attempt": 1,
+      "workflow": "CI",
+      "event": "",
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "",
+      "url": "",
+      "created_at": "0001-01-01T00:00:00Z"
+    }
+  ],
+  "unrelated_runs": [],
+  "other_checks": [],
+  "notes": [],
+  "evidence": [
+    {
+      "run_id": 45939866843,
+      "workflow": "CI",
+      "url": "",
+      "evidence": {
+        "primary": {
+          "job_id": 140311454215,
+          "job": "Check (gofmt, vet, test, build)",
+          "step": 4,
+          "step_name": "Check",
+          "source": "step",
+          "line": 28,
+          "text": "zz_dogfood_failure_test.go:10: dogfood: verdict count = 1, want 2",
+          "kind": "assertion",
+          "count": 1,
+          "reasons": []
+        },
+        "supporting": [
+          {
+            "job_id": 140311454215,
+            "job": "Check (gofmt, vet, test, build)",
+            "step": 4,
+            "step_name": "Check",
+            "source": "step",
+            "line": 27,
+            "text": "--- FAIL: TestDogfoodIntentionalFailure (0.00s)",
+            "kind": "test_case",
+            "count": 1,
+            "reasons": []
+          }
+        ],
+        "strength": "high",
+        "reason": "the failing test assertion in the failed step",
+        "groups": [
+          {
+            "text": "zz_dogfood_failure_test.go:10: dogfood: verdict count = 1, want 2",
+            "jobs": [
+              "Check (gofmt, vet, test, build)"
+            ]
+          }
+        ],
+        "demoted": [],
+        "tool_hints": [],
+        "external": [],
+        "coverage": "full",
+        "limits": [
+          "not compared with the last successful run yet"
+        ],
+        "other_candidates": 4
+      }
+    }
+  ],
+  "limits": [],
+  "budget": {
+    "max_lines": 200,
+    "max_bytes": 65536,
+    "truncated": false,
+    "compacted": false,
+    "omitted": []
+  }
+}

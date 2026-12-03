@@ -1,0 +1,25 @@
+##[group]Run flutter pub get
+flutter pub get
+shell: /usr/bin/bash -e {0}
+env:
+  FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+  PUB_CACHE: /home/runner/.pub-cache
+##[endgroup]
+Resolving dependencies...
+Note: matcher is pinned to version 0.12.20 by flutter_test from the flutter SDK.
+See https://dart.dev/go/sdk-version-pinning for details.
+
+The current Dart SDK version is 3.14.0.
+
+    Because test >=1.31.2 depends on analyzer >=13.0.0 <15.0.0 and every version of flutter_test from sdk depends on matcher 0.12.20, test >=1.31.2 requires analyzer >=13.0.0 <15.0.0.
+    And because build_runner >=2.0.0 depends on analyzer >=1.0.0 <6.0.0, build_runner >=2.0.0 is incompatible with test >=1.31.2.
+(1) So, because flutter_test from sdk depends on test_api 0.7.14, build_runner >=2.0.0 requires analyzer >=1.0.0 <6.0.0.
+
+    Because freezed >=3.2.3 <4.0.0-dev.1 depends on analyzer >=7.5.9 <11.0.0 and build_runner >=2.0.0 requires analyzer >=1.0.0 <6.0.0 (1), build_runner >=2.0.0 is incompatible with freezed >=3.2.3 <4.0.0-dev.1.
+    So, because notes_app depends on both build_runner ^2.4.13 and freezed ^3.2.3, version solving failed.
+
+You can try one of the following suggestions to make the pubspec resolve:
+* Try upgrading your constraint on riverpod_annotation: flutter pub add riverpod_annotation:^4.0.8
+* Try upgrading your constraint on freezed: flutter pub add dev:freezed:^4.0.3
+Failed to update packages.
+##[error]Process completed with exit code 1.

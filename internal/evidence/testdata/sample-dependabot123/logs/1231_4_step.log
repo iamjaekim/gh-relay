@@ -1,0 +1,72 @@
+##[group]Run github/dependabot-action@main
+env:
+  DEPENDABOT_DISABLE_CLEANUP: 1
+  DEPENDABOT_ENABLE_CONNECTIVITY_CHECK: 0
+  GITHUB_TOKEN: ***
+  GITHUB_DEPENDABOT_JOB_TOKEN: ***
+  GITHUB_DEPENDABOT_CRED_TOKEN: ***
+  GITHUB_REGISTRIES_PROXY: 
+##[endgroup]
+🤖 ~ starting update ~
+Fetching job details
+🤖 ~ Failed to parse GITHUB_REGISTRIES_PROXY environment variable ~
+Adding GitHub Packages credential
+##[group]Pulling updater images
+Pulling image ghcr.io/dependabot/dependabot-updater-npm:latest (attempt 1)...
+Pulled image ghcr.io/dependabot/dependabot-updater-npm:latest
+Pulling image ghcr.io/dependabot/proxy:latest (attempt 1)...
+Pulled image ghcr.io/dependabot/proxy:latest
+##[endgroup]
+Starting update process
+Created proxy container: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  proxy | 2026/01/20 10:00:01 proxy starting
+  proxy | 2026/01/20 10:00:01 Listening (:1080)
+Created container: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+Started container bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+updater | Updating certificates in /etc/ssl/certs...
+updater | rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+updater | 1 added, 0 removed; done.
+  proxy | 2026/01/20 10:02:00 [300] GET https://registry.npmjs.org:443/axios
+  proxy | 2026/01/20 10:02:00 [300] 200 https://registry.npmjs.org:443/axios
+  proxy | 2026/01/20 10:02:01 [301] GET https://registry.npmjs.org:443/follow-redirects
+  proxy | 2026/01/20 10:02:01 [301] 200 https://registry.npmjs.org:443/follow-redirects
+  proxy | 2026/01/20 10:02:02 [302] GET https://registry.npmjs.org:443/form-data
+  proxy | 2026/01/20 10:02:02 [302] 200 https://registry.npmjs.org:443/form-data
+  proxy | 2026/01/20 10:02:03 [303] GET https://registry.npmjs.org:443/proxy-from-env
+  proxy | 2026/01/20 10:02:03 [303] 200 https://registry.npmjs.org:443/proxy-from-env
+  proxy | 2026/01/20 10:02:04 [304] GET https://registry.npmjs.org:443/error-ex
+  proxy | 2026/01/20 10:02:04 [304] 200 https://registry.npmjs.org:443/error-ex
+  proxy | 2026/01/20 10:02:05 [305] GET https://registry.npmjs.org:443/is-arrayish
+  proxy | 2026/01/20 10:02:05 [305] 200 https://registry.npmjs.org:443/is-arrayish
+  proxy | 2026/01/20 10:02:06 [306] GET https://registry.npmjs.org:443/glob
+  proxy | 2026/01/20 10:02:06 [306] 200 https://registry.npmjs.org:443/glob
+  proxy | 2026/01/20 10:02:07 [307] GET https://registry.npmjs.org:443/minimatch
+  proxy | 2026/01/20 10:02:07 [307] 200 https://registry.npmjs.org:443/minimatch
+  proxy | 2026/01/20 10:02:08 [308] GET https://registry.npmjs.org:443/brace-expansion
+  proxy | 2026/01/20 10:02:08 [308] 200 https://registry.npmjs.org:443/brace-expansion
+  proxy | 2026/01/20 10:02:09 [309] GET https://registry.npmjs.org:443/jest-each
+  proxy | 2026/01/20 10:02:09 [309] 200 https://registry.npmjs.org:443/jest-each
+  proxy | 2026/01/20 10:02:10 [310] GET https://registry.npmjs.org:443/pure-rand
+  proxy | 2026/01/20 10:02:10 [310] 200 https://registry.npmjs.org:443/pure-rand
+  proxy | 2026/01/20 10:02:11 [311] GET https://registry.npmjs.org:443/@jest%2fexpect
+  proxy | 2026/01/20 10:02:11 [311] 200 https://registry.npmjs.org:443/@jest%2fexpect
+updater | 2026/01/20 10:05:12 INFO Results:
++------------------------------+----------------------------------------------+
+|                      Changes to Dependabot Pull Requests                    |
++------------------------------+----------------------------------------------+
+| security_update_not_possible | {                                            |
+|                              |   "dependency-name": "glob",                 |
+|                              |   "latest-resolvable-version": "7.2.3",      |
+|                              |   "lowest-non-vulnerable-version": "14.0.2", |
+|                              | }                                            |
++------------------------------+----------------------------------------------+
+updater | 2026/01/20 10:05:12 ERROR Dependabot encountered '1' error(s) during execution, please check the logs for more details.
+Failure running container bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: Error: Command failed with exit code 1: /bin/sh -c $DEPENDABOT_HOME/dependabot
+Cleaned up container bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  proxy | 2026/01/20 10:05:13 41/180 calls cached (22%)
+##[error]Dependabot encountered an error performing the update
+
+Error: The updater encountered one or more errors.
+
+For more information see: https://github.com/acme/notes/network/updates/1000001 (write access to the repository is required to view the log)
+🤖 ~ finished: error reported to Dependabot ~

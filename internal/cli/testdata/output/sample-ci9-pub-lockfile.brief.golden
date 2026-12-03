@@ -1,0 +1,9 @@
+FAILED  fixture/sample-ci9-pub-lockfile @ 0000000
+  ✗ CI #9 (push, failure)  https://github.com/acme/notes/actions/runs/9100000009
+
+  evidence [high] Cannot do `--enforce-lockfile` without an existing `pubspec.lock`.
+    at   Mobile (analyze, test) › Run flutter pub get --enforce-lockfile 2>&1 | tee -a ../ci-…, step log line 10
+    why  the tool's last specific message before the step exited
+    tool hint: Try running `flutter pub get` to create `pubspec.lock`.
+    ignored: CI result (no diagnostics of its own; it fails because other jobs failed)
+    2 other candidate lines; see `gh relay logs 9100000009`

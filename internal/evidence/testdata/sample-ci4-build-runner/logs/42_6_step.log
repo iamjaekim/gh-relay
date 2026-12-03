@@ -1,0 +1,12 @@
+##[group]Run dart run build_runner build --delete-conflicting-outputs 2>&1 | tee -a ../ci-mobile.log
+dart run build_runner build --delete-conflicting-outputs 2>&1 | tee -a ../ci-mobile.log
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  FLUTTER_VERSION: 3.38.x
+  FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.38.10-x64/flutter
+  PUB_CACHE: /home/runner/.pub-cache
+##[endgroup]
+  0s compiling builders/aot
+E 
+E Failed to compile build script. Check builder definitions and generated script .dart_tool/build/entrypoint/build.dart.
+##[error]Process completed with exit code 78.

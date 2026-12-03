@@ -1,0 +1,41 @@
+##[group]Run make check
+[36;1mmake check[0m
+shell: /usr/bin/bash -e {0}
+env:
+  GOTOOLCHAIN: local
+##[endgroup]
+go vet ./...
+go: downloading github.com/cli/go-gh/v2 v2.17.0
+go: downloading github.com/spf13/cobra v1.10.2
+go: downloading github.com/spf13/pflag v1.0.9
+go: downloading github.com/cli/shurcooL-graphql v0.0.4
+go: downloading github.com/henvic/httpretty v0.2.0
+go: downloading github.com/thlib/go-timezone-local v0.0.9
+go: downloading golang.org/x/text v0.43.0
+go: downloading github.com/cli/safeexec v1.0.1
+go: downloading github.com/muesli/termenv v0.16.0
+go: downloading golang.org/x/term v0.47.0
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading github.com/aymanbagabas/go-osc52/v2 v2.0.1
+go: downloading github.com/lucasb-eyer/go-colorful v1.4.1
+go: downloading github.com/mattn/go-isatty v0.0.20
+go: downloading github.com/rivo/uniseg v0.4.7
+go: downloading golang.org/x/sys v0.49.0
+go test ./...
+?   	github.com/iamjaekim/gh-relay	[no test files]
+?   	github.com/iamjaekim/gh-relay/internal/buildinfo	[no test files]
+--- FAIL: TestDogfoodIntentionalFailure (0.00s)
+    zz_dogfood_failure_test.go:10: dogfood: verdict count = 1, want 2
+FAIL
+FAIL	github.com/iamjaekim/gh-relay/internal/cli	0.006s
+ok  	github.com/iamjaekim/gh-relay/internal/evidence	0.047s
+ok  	github.com/iamjaekim/gh-relay/internal/fetch	0.004s
+ok  	github.com/iamjaekim/gh-relay/internal/ghapi	0.008s
+ok  	github.com/iamjaekim/gh-relay/internal/ghauth	0.003s
+ok  	github.com/iamjaekim/gh-relay/internal/gitstate	0.003s
+?   	github.com/iamjaekim/gh-relay/internal/model	[no test files]
+ok  	github.com/iamjaekim/gh-relay/internal/target	0.003s
+?   	github.com/iamjaekim/gh-relay/tools/fixturegen	[no test files]
+FAIL
+make: *** [Makefile:11: test] Error 1
+##[error]Process completed with exit code 2.

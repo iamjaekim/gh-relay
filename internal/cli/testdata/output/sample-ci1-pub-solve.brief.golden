@@ -1,0 +1,11 @@
+FAILED  fixture/sample-ci1-pub-solve @ 0000000
+  ✗ CI #1 (push, failure)  https://github.com/acme/notes/actions/runs/9100000001
+
+  evidence [high] So, because notes_app depends on both build_runner ^2.4.13 and freezed ^3.2.3, version solving failed.
+    at   Mobile (analyze, test) › Run flutter pub get, step log line 19
+    why  the tool's conclusion in the failed step
+    tool hint: You can try one of the following suggestions to make the pubspec resolve:
+    tool hint: * Try upgrading your constraint on riverpod_annotation: flutter pub add riverpod_annotation:^4.0.8
+    tool hint: * Try upgrading your constraint on freezed: flutter pub add dev:freezed:^4.0.3
+    ignored: CI result (no diagnostics of its own; it fails because other jobs failed)
+    5 other candidate lines; see `gh relay logs 9100000001`

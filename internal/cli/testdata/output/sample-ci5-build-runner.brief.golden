@@ -1,0 +1,9 @@
+FAILED  fixture/sample-ci5-build-runner @ 0000000
+  ✗ CI #5 (push, failure)  https://github.com/acme/notes/actions/runs/9100000005
+
+  evidence [medium] E 'dart compile' does not support build hooks, use 'dart build' instead.
+    at   Mobile (analyze, test) › Generate code (freezed / json_serializable), step log line 10
+    why  the tool's error in the failed step; other errors are close in rank
+    also E Failed to compile build script. Check builder definitions and generated script .dart_tool/build/entrypoint/build.dart.
+    ignored: CI result (no diagnostics of its own; it fails because other jobs failed)
+    1 other candidate lines; see `gh relay logs 9100000005`

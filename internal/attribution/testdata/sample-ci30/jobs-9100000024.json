@@ -1,0 +1,40 @@
+{
+  "total_count": 5,
+  "jobs": [
+    {
+      "id": 9200000001,
+      "name": "Detect changes",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "id": 9200000002,
+      "name": "Web (lint, build)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "id": 9200000003,
+      "name": "Mobile (analyze, test)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "id": 9200000004,
+      "name": "API (lint, build, test)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "id": 9200000005,
+      "name": "CI result",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    }
+  ]
+}

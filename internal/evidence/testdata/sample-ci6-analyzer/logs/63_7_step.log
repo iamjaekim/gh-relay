@@ -1,0 +1,59 @@
+##[group]Run flutter analyze --no-fatal-infos --no-fatal-warnings 2>&1 | tee -a ../ci-mobile.log
+flutter analyze --no-fatal-infos --no-fatal-warnings 2>&1 | tee -a ../ci-mobile.log
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  FLUTTER_VERSION: 3.38.x
+  FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.38.10-x64/flutter
+  PUB_CACHE: /home/runner/.pub-cache
+##[endgroup]
+Analyzing mobile...                                             
+
+   info • Angle brackets will be interpreted as HTML • lib/core/config/app_config.dart:19:49 • unintended_html_in_doc_comment
+warning • The name kDebugMode is shown, but isn't used • lib/core/network/api_client.dart:5:55 • unused_shown_name
+   info • Statements in an if should be enclosed in a block • lib/screens/home/home_screen.dart:20:5 • curly_braces_in_flow_control_structures
+   info • Use 'const' with the constructor to improve performance • lib/screens/editor/editor_screen.dart:27:6 • prefer_const_constructors
+   info • Don't use 'BuildContext's across async gaps • lib/screens/settings/settings_screen.dart:34:7 • use_build_context_synchronously
+warning • The type argument(s) of the function 'get' can't be inferred • lib/widgets/note_card.dart:41:8 • inference_failure_on_function_invocation
+   info • Local variables should be final • lib/screens/folders/folder_list_screen.dart:48:9 • prefer_final_locals
+   info • Statements in an if should be enclosed in a block • lib/screens/home/home_screen.dart:55:10 • curly_braces_in_flow_control_structures
+   info • Use 'const' with the constructor to improve performance • lib/screens/editor/editor_screen.dart:62:11 • prefer_const_constructors
+   info • Don't use 'BuildContext's across async gaps • lib/screens/settings/settings_screen.dart:69:12 • use_build_context_synchronously
+warning • The type argument(s) of the function 'get' can't be inferred • lib/widgets/note_card.dart:76:13 • inference_failure_on_function_invocation
+   info • Local variables should be final • lib/screens/folders/folder_list_screen.dart:83:14 • prefer_final_locals
+  error • The type 'dynamic' used in the 'for' loop must implement 'Iterable' • lib/services/sync_service.dart:61:34 • for_in_of_invalid_type
+warning • The type argument(s) of the function 'get' can't be inferred • lib/widgets/note_card.dart:20:5 • inference_failure_on_function_invocation
+   info • Local variables should be final • lib/screens/folders/folder_list_screen.dart:27:6 • prefer_final_locals
+   info • Statements in an if should be enclosed in a block • lib/screens/home/home_screen.dart:34:7 • curly_braces_in_flow_control_structures
+   info • Use 'const' with the constructor to improve performance • lib/screens/editor/editor_screen.dart:41:8 • prefer_const_constructors
+   info • Don't use 'BuildContext's across async gaps • lib/screens/settings/settings_screen.dart:48:9 • use_build_context_synchronously
+warning • The type argument(s) of the function 'get' can't be inferred • lib/widgets/note_card.dart:55:10 • inference_failure_on_function_invocation
+   info • Local variables should be final • lib/screens/folders/folder_list_screen.dart:62:11 • prefer_final_locals
+   info • Statements in an if should be enclosed in a block • lib/screens/home/home_screen.dart:69:12 • curly_braces_in_flow_control_structures
+   info • Use 'const' with the constructor to improve performance • lib/screens/editor/editor_screen.dart:76:13 • prefer_const_constructors
+   info • Don't use 'BuildContext's across async gaps • lib/screens/settings/settings_screen.dart:83:14 • use_build_context_synchronously
+warning • The type argument(s) of the function 'get' can't be inferred • lib/widgets/note_card.dart:90:15 • inference_failure_on_function_invocation
+   info • Local variables should be final • lib/screens/folders/folder_list_screen.dart:97:16 • prefer_final_locals
+   info • Statements in an if should be enclosed in a block • lib/screens/home/home_screen.dart:104:17 • curly_braces_in_flow_control_structures
+   info • Use 'const' with the constructor to improve performance • lib/screens/editor/editor_screen.dart:111:18 • prefer_const_constructors
+   info • Don't use 'BuildContext's across async gaps • lib/screens/settings/settings_screen.dart:118:19 • use_build_context_synchronously
+warning • The type argument(s) of the function 'get' can't be inferred • lib/widgets/note_card.dart:125:20 • inference_failure_on_function_invocation
+   info • Local variables should be final • lib/screens/folders/folder_list_screen.dart:132:21 • prefer_final_locals
+   info • Statements in an if should be enclosed in a block • lib/screens/home/home_screen.dart:139:22 • curly_braces_in_flow_control_structures
+   info • Use 'const' with the constructor to improve performance • lib/screens/editor/editor_screen.dart:146:23 • prefer_const_constructors
+   info • Don't use 'BuildContext's across async gaps • lib/screens/settings/settings_screen.dart:153:24 • use_build_context_synchronously
+warning • The type argument(s) of the function 'get' can't be inferred • lib/widgets/note_card.dart:160:25 • inference_failure_on_function_invocation
+   info • Local variables should be final • lib/screens/folders/folder_list_screen.dart:167:26 • prefer_final_locals
+   info • Statements in an if should be enclosed in a block • lib/screens/home/home_screen.dart:174:27 • curly_braces_in_flow_control_structures
+   info • Use 'const' with the constructor to improve performance • lib/screens/editor/editor_screen.dart:181:28 • prefer_const_constructors
+   info • Don't use 'BuildContext's across async gaps • lib/screens/settings/settings_screen.dart:188:29 • use_build_context_synchronously
+warning • The type argument(s) of the function 'get' can't be inferred • lib/widgets/note_card.dart:195:30 • inference_failure_on_function_invocation
+   info • Local variables should be final • lib/screens/folders/folder_list_screen.dart:202:31 • prefer_final_locals
+   info • Statements in an if should be enclosed in a block • lib/screens/home/home_screen.dart:209:32 • curly_braces_in_flow_control_structures
+   info • Use 'const' with the constructor to improve performance • lib/screens/editor/editor_screen.dart:216:33 • prefer_const_constructors
+   info • Don't use 'BuildContext's across async gaps • lib/screens/settings/settings_screen.dart:223:34 • use_build_context_synchronously
+warning • The type argument(s) of the function 'get' can't be inferred • lib/widgets/note_card.dart:230:5 • inference_failure_on_function_invocation
+   info • Local variables should be final • lib/screens/folders/folder_list_screen.dart:237:6 • prefer_final_locals
+   info • Statements in an if should be enclosed in a block • lib/screens/home/home_screen.dart:244:7 • curly_braces_in_flow_control_structures
+
+46 issues found. (ran in 18.2s)
+##[error]Process completed with exit code 1.

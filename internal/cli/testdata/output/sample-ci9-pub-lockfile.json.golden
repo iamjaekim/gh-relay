@@ -1,0 +1,90 @@
+{
+  "schema_version": "0.1",
+  "target": {
+    "host": "github.com",
+    "owner": "fixture",
+    "repo": "sample-ci9-pub-lockfile",
+    "sha": "0000000000000000000000000000418a738f6b70",
+    "source": "run_id",
+    "local": {
+      "in_repo": false,
+      "detached": false,
+      "dirty": false,
+      "unpushed": false,
+      "skip_ci": false
+    }
+  },
+  "verdict": "failed",
+  "runs": [
+    {
+      "id": 9100000009,
+      "run_number": 9,
+      "attempt": 1,
+      "workflow": "CI",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "0000000000000000000000000000418a738f6b70",
+      "url": "https://github.com/acme/notes/actions/runs/9100000009",
+      "created_at": "2026-01-12T10:00:00Z"
+    }
+  ],
+  "unrelated_runs": [],
+  "other_checks": [],
+  "notes": [],
+  "evidence": [
+    {
+      "run_id": 9100000009,
+      "workflow": "CI",
+      "url": "https://github.com/acme/notes/actions/runs/9100000009",
+      "evidence": {
+        "primary": {
+          "job_id": 94,
+          "job": "Mobile (analyze, test)",
+          "step": 5,
+          "step_name": "Run flutter pub get --enforce-lockfile 2\u003e\u00261 | tee -a ../ci-mobile.log",
+          "source": "step",
+          "line": 10,
+          "text": "Cannot do `--enforce-lockfile` without an existing `pubspec.lock`.",
+          "kind": "tail",
+          "count": 1,
+          "reasons": []
+        },
+        "supporting": [],
+        "strength": "high",
+        "reason": "the tool's last specific message before the step exited",
+        "groups": [
+          {
+            "text": "Cannot do `--enforce-lockfile` without an existing `pubspec.lock`.",
+            "jobs": [
+              "Mobile (analyze, test)"
+            ]
+          }
+        ],
+        "demoted": [
+          {
+            "job": "CI result",
+            "reason": "no diagnostics of its own; it fails because other jobs failed"
+          }
+        ],
+        "tool_hints": [
+          "Try running `flutter pub get` to create `pubspec.lock`."
+        ],
+        "external": [],
+        "coverage": "full",
+        "limits": [
+          "not compared with the last successful run yet"
+        ],
+        "other_candidates": 2
+      }
+    }
+  ],
+  "limits": [],
+  "budget": {
+    "max_lines": 200,
+    "max_bytes": 65536,
+    "truncated": false,
+    "compacted": false,
+    "omitted": []
+  }
+}

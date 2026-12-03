@@ -1,0 +1,13 @@
+{
+  "id": 9100000030,
+  "run_number": 30,
+  "run_attempt": 1,
+  "workflow_id": 1001,
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "failure",
+  "head_sha": "4a047d8449a89fe53c0242c0de5c044d72bbea10",
+  "head_branch": "feature/sync",
+  "created_at": "2026-01-20T10:00:00Z",
+  "pull_requests": []
+}

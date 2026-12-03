@@ -1,0 +1,878 @@
+##[group]Run npm test -- --ci 2>&1 | tee -a ../ci-api.log
+npm test -- --ci 2>&1 | tee -a ../ci-api.log
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+
+> notes-api@1.0.0 test
+> jest --ci
+
+  console.warn
+    Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+     MongoServerSelectionError: Missing required sub-document 'driver' in the client metadata document
+        at Topology.selectServer (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:638:30)
+        at Topology.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:402:7)
+        at MongoClient.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/mongo_client.ts:608:7)
+        at MongoMemoryReplSet.start (/home/runner/work/notes/notes/api/node_modules/mongodb-memory-server-core/src/MongoMemoryReplSet.ts:406:5)
+        at Object.<anonymous> (/home/runner/work/notes/notes/api/tests/setup.ts:7:15) {
+      errorLabelSet: Set(0) {},
+      reason: TopologyDescription { type: 'Single', stale: false, compatible: true },
+      code: 183,
+      [cause]: MongoServerError: Missing required sub-document 'driver' in the client metadata document
+          at Connection.sendCommand (/home/runner/work/notes/notes/api/node_modules/mongodb/src/cmap/connection.ts:563:17) {
+        errorLabelSet: Set(2) { 'HandshakeError', 'ResetPool' },
+        ok: 0,
+        code: 183,
+        codeName: 'ClientMetadataMissingField'
+      }
+    }
+
+       6 | beforeAll(async () => {
+    >  7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+         |               ^
+       8 |     const uri = replSet.getUri();
+
+      at Object.<anonymous> (tests/setup.ts:7:15)
+
+  console.warn
+    MongoServerSelectionError: Missing required sub-document 'driver' in the client metadata document
+        at Topology.selectServer (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:638:30)
+        at Topology.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:402:7)
+        at MongoClient.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/mongo_client.ts:608:7)
+        at MongoMemoryReplSet.start (/home/runner/work/notes/notes/api/node_modules/mongodb-memory-server-core/src/MongoMemoryReplSet.ts:406:5)
+        at Object.<anonymous> (/home/runner/work/notes/notes/api/tests/setup.ts:7:15) {
+      errorLabelSet: Set(0) {},
+      reason: TopologyDescription { type: 'Single', stale: false, compatible: true },
+      code: 183,
+      [cause]: MongoServerError: Missing required sub-document 'driver' in the client metadata document
+          at Connection.sendCommand (/home/runner/work/notes/notes/api/node_modules/mongodb/src/cmap/connection.ts:563:17) {
+        errorLabelSet: Set(2) { 'HandshakeError', 'ResetPool' },
+        ok: 0,
+        code: 183,
+        codeName: 'ClientMetadataMissingField'
+      }
+    }
+
+       6 | beforeAll(async () => {
+    >  7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+         |               ^
+       8 |     const uri = replSet.getUri();
+
+      at Object.<anonymous> (tests/setup.ts:7:15)
+
+FAIL tests/services/noteService.test.ts (120.300 s)
+  ● NoteService › createNote › should handle case 1
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● NoteService › createNote › should handle case 1
+
+    MongooseError: Operation `notes.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● NoteService › getNote › should handle case 2
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● NoteService › getNote › should handle case 2
+
+    MongooseError: Operation `notes.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● NoteService › updateNote › should handle case 3
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● NoteService › updateNote › should handle case 3
+
+    MongooseError: Operation `notes.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● NoteService › deleteNote › should handle case 4
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● NoteService › deleteNote › should handle case 4
+
+    MongooseError: Operation `notes.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● NoteService › listNotes › should handle case 5
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● NoteService › listNotes › should handle case 5
+
+    MongooseError: Operation `notes.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● NoteService › createNote › should handle case 6
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● NoteService › createNote › should handle case 6
+
+    MongooseError: Operation `notes.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● NoteService › getNote › should handle case 7
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● NoteService › getNote › should handle case 7
+
+    MongooseError: Operation `notes.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● NoteService › updateNote › should handle case 8
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● NoteService › updateNote › should handle case 8
+
+    MongooseError: Operation `notes.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● NoteService › deleteNote › should handle case 9
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● NoteService › deleteNote › should handle case 9
+
+    MongooseError: Operation `notes.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● NoteService › listNotes › should handle case 10
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● NoteService › listNotes › should handle case 10
+
+    MongooseError: Operation `notes.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+
+  ● Test suite failed to run
+
+    TypeError: Cannot read properties of undefined (reading 'stop')
+
+      12 | afterAll(async () => {
+      13 |     await mongoose.disconnect();
+    > 14 |     await replSet.stop();
+         |                   ^
+      15 | });
+
+      at Object.<anonymous> (tests/setup.ts:14:19)
+
+  console.warn
+    Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+     MongoServerSelectionError: Missing required sub-document 'driver' in the client metadata document
+        at Topology.selectServer (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:638:30)
+        at Topology.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:402:7)
+        at MongoClient.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/mongo_client.ts:608:7)
+        at MongoMemoryReplSet.start (/home/runner/work/notes/notes/api/node_modules/mongodb-memory-server-core/src/MongoMemoryReplSet.ts:406:5)
+        at Object.<anonymous> (/home/runner/work/notes/notes/api/tests/setup.ts:7:15) {
+      errorLabelSet: Set(0) {},
+      reason: TopologyDescription { type: 'Single', stale: false, compatible: true },
+      code: 183,
+      [cause]: MongoServerError: Missing required sub-document 'driver' in the client metadata document
+          at Connection.sendCommand (/home/runner/work/notes/notes/api/node_modules/mongodb/src/cmap/connection.ts:563:17) {
+        errorLabelSet: Set(2) { 'HandshakeError', 'ResetPool' },
+        ok: 0,
+        code: 183,
+        codeName: 'ClientMetadataMissingField'
+      }
+    }
+
+       6 | beforeAll(async () => {
+    >  7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+         |               ^
+       8 |     const uri = replSet.getUri();
+
+      at Object.<anonymous> (tests/setup.ts:7:15)
+
+  console.warn
+    MongoServerSelectionError: Missing required sub-document 'driver' in the client metadata document
+        at Topology.selectServer (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:638:30)
+        at Topology.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:402:7)
+        at MongoClient.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/mongo_client.ts:608:7)
+        at MongoMemoryReplSet.start (/home/runner/work/notes/notes/api/node_modules/mongodb-memory-server-core/src/MongoMemoryReplSet.ts:406:5)
+        at Object.<anonymous> (/home/runner/work/notes/notes/api/tests/setup.ts:7:15) {
+      errorLabelSet: Set(0) {},
+      reason: TopologyDescription { type: 'Single', stale: false, compatible: true },
+      code: 183,
+      [cause]: MongoServerError: Missing required sub-document 'driver' in the client metadata document
+          at Connection.sendCommand (/home/runner/work/notes/notes/api/node_modules/mongodb/src/cmap/connection.ts:563:17) {
+        errorLabelSet: Set(2) { 'HandshakeError', 'ResetPool' },
+        ok: 0,
+        code: 183,
+        codeName: 'ClientMetadataMissingField'
+      }
+    }
+
+       6 | beforeAll(async () => {
+    >  7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+         |               ^
+       8 |     const uri = replSet.getUri();
+
+      at Object.<anonymous> (tests/setup.ts:7:15)
+
+FAIL tests/services/folderService.test.ts (131.337 s)
+  ● FolderService › createFolder › should handle case 1
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● FolderService › createFolder › should handle case 1
+
+    MongooseError: Operation `folders.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● FolderService › renameFolder › should handle case 2
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● FolderService › renameFolder › should handle case 2
+
+    MongooseError: Operation `folders.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● FolderService › moveFolder › should handle case 3
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● FolderService › moveFolder › should handle case 3
+
+    MongooseError: Operation `folders.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● FolderService › deleteFolder › should handle case 4
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● FolderService › deleteFolder › should handle case 4
+
+    MongooseError: Operation `folders.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● FolderService › createFolder › should handle case 5
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● FolderService › createFolder › should handle case 5
+
+    MongooseError: Operation `folders.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● FolderService › renameFolder › should handle case 6
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● FolderService › renameFolder › should handle case 6
+
+    MongooseError: Operation `folders.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● FolderService › moveFolder › should handle case 7
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● FolderService › moveFolder › should handle case 7
+
+    MongooseError: Operation `folders.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● FolderService › deleteFolder › should handle case 8
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● FolderService › deleteFolder › should handle case 8
+
+    MongooseError: Operation `folders.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● FolderService › createFolder › should handle case 9
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● FolderService › createFolder › should handle case 9
+
+    MongooseError: Operation `folders.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+
+  ● Test suite failed to run
+
+    TypeError: Cannot read properties of undefined (reading 'stop')
+
+      12 | afterAll(async () => {
+      13 |     await mongoose.disconnect();
+    > 14 |     await replSet.stop();
+         |                   ^
+      15 | });
+
+      at Object.<anonymous> (tests/setup.ts:14:19)
+
+  console.warn
+    Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+     MongoServerSelectionError: Missing required sub-document 'driver' in the client metadata document
+        at Topology.selectServer (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:638:30)
+        at Topology.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:402:7)
+        at MongoClient.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/mongo_client.ts:608:7)
+        at MongoMemoryReplSet.start (/home/runner/work/notes/notes/api/node_modules/mongodb-memory-server-core/src/MongoMemoryReplSet.ts:406:5)
+        at Object.<anonymous> (/home/runner/work/notes/notes/api/tests/setup.ts:7:15) {
+      errorLabelSet: Set(0) {},
+      reason: TopologyDescription { type: 'Single', stale: false, compatible: true },
+      code: 183,
+      [cause]: MongoServerError: Missing required sub-document 'driver' in the client metadata document
+          at Connection.sendCommand (/home/runner/work/notes/notes/api/node_modules/mongodb/src/cmap/connection.ts:563:17) {
+        errorLabelSet: Set(2) { 'HandshakeError', 'ResetPool' },
+        ok: 0,
+        code: 183,
+        codeName: 'ClientMetadataMissingField'
+      }
+    }
+
+       6 | beforeAll(async () => {
+    >  7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+         |               ^
+       8 |     const uri = replSet.getUri();
+
+      at Object.<anonymous> (tests/setup.ts:7:15)
+
+  console.warn
+    MongoServerSelectionError: Missing required sub-document 'driver' in the client metadata document
+        at Topology.selectServer (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:638:30)
+        at Topology.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:402:7)
+        at MongoClient.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/mongo_client.ts:608:7)
+        at MongoMemoryReplSet.start (/home/runner/work/notes/notes/api/node_modules/mongodb-memory-server-core/src/MongoMemoryReplSet.ts:406:5)
+        at Object.<anonymous> (/home/runner/work/notes/notes/api/tests/setup.ts:7:15) {
+      errorLabelSet: Set(0) {},
+      reason: TopologyDescription { type: 'Single', stale: false, compatible: true },
+      code: 183,
+      [cause]: MongoServerError: Missing required sub-document 'driver' in the client metadata document
+          at Connection.sendCommand (/home/runner/work/notes/notes/api/node_modules/mongodb/src/cmap/connection.ts:563:17) {
+        errorLabelSet: Set(2) { 'HandshakeError', 'ResetPool' },
+        ok: 0,
+        code: 183,
+        codeName: 'ClientMetadataMissingField'
+      }
+    }
+
+       6 | beforeAll(async () => {
+    >  7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+         |               ^
+       8 |     const uri = replSet.getUri();
+
+      at Object.<anonymous> (tests/setup.ts:7:15)
+
+FAIL tests/services/tagService.test.ts (142.374 s)
+  ● TagService › addTag › should handle case 1
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● TagService › addTag › should handle case 1
+
+    MongooseError: Operation `tags.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● TagService › removeTag › should handle case 2
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● TagService › removeTag › should handle case 2
+
+    MongooseError: Operation `tags.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● TagService › listTags › should handle case 3
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● TagService › listTags › should handle case 3
+
+    MongooseError: Operation `tags.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● TagService › mergeTags › should handle case 4
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● TagService › mergeTags › should handle case 4
+
+    MongooseError: Operation `tags.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● TagService › addTag › should handle case 5
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● TagService › addTag › should handle case 5
+
+    MongooseError: Operation `tags.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● TagService › removeTag › should handle case 6
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● TagService › removeTag › should handle case 6
+
+    MongooseError: Operation `tags.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● TagService › listTags › should handle case 7
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● TagService › listTags › should handle case 7
+
+    MongooseError: Operation `tags.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● TagService › mergeTags › should handle case 8
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● TagService › mergeTags › should handle case 8
+
+    MongooseError: Operation `tags.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+
+  ● Test suite failed to run
+
+    TypeError: Cannot read properties of undefined (reading 'stop')
+
+      12 | afterAll(async () => {
+      13 |     await mongoose.disconnect();
+    > 14 |     await replSet.stop();
+         |                   ^
+      15 | });
+
+      at Object.<anonymous> (tests/setup.ts:14:19)
+
+  console.warn
+    Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+     MongoServerSelectionError: Missing required sub-document 'driver' in the client metadata document
+        at Topology.selectServer (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:638:30)
+        at Topology.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:402:7)
+        at MongoClient.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/mongo_client.ts:608:7)
+        at MongoMemoryReplSet.start (/home/runner/work/notes/notes/api/node_modules/mongodb-memory-server-core/src/MongoMemoryReplSet.ts:406:5)
+        at Object.<anonymous> (/home/runner/work/notes/notes/api/tests/setup.ts:7:15) {
+      errorLabelSet: Set(0) {},
+      reason: TopologyDescription { type: 'Single', stale: false, compatible: true },
+      code: 183,
+      [cause]: MongoServerError: Missing required sub-document 'driver' in the client metadata document
+          at Connection.sendCommand (/home/runner/work/notes/notes/api/node_modules/mongodb/src/cmap/connection.ts:563:17) {
+        errorLabelSet: Set(2) { 'HandshakeError', 'ResetPool' },
+        ok: 0,
+        code: 183,
+        codeName: 'ClientMetadataMissingField'
+      }
+    }
+
+       6 | beforeAll(async () => {
+    >  7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+         |               ^
+       8 |     const uri = replSet.getUri();
+
+      at Object.<anonymous> (tests/setup.ts:7:15)
+
+  console.warn
+    MongoServerSelectionError: Missing required sub-document 'driver' in the client metadata document
+        at Topology.selectServer (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:638:30)
+        at Topology.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/sdam/topology.ts:402:7)
+        at MongoClient.connect (/home/runner/work/notes/notes/api/node_modules/mongodb/src/mongo_client.ts:608:7)
+        at MongoMemoryReplSet.start (/home/runner/work/notes/notes/api/node_modules/mongodb-memory-server-core/src/MongoMemoryReplSet.ts:406:5)
+        at Object.<anonymous> (/home/runner/work/notes/notes/api/tests/setup.ts:7:15) {
+      errorLabelSet: Set(0) {},
+      reason: TopologyDescription { type: 'Single', stale: false, compatible: true },
+      code: 183,
+      [cause]: MongoServerError: Missing required sub-document 'driver' in the client metadata document
+          at Connection.sendCommand (/home/runner/work/notes/notes/api/node_modules/mongodb/src/cmap/connection.ts:563:17) {
+        errorLabelSet: Set(2) { 'HandshakeError', 'ResetPool' },
+        ok: 0,
+        code: 183,
+        codeName: 'ClientMetadataMissingField'
+      }
+    }
+
+       6 | beforeAll(async () => {
+    >  7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+         |               ^
+       8 |     const uri = replSet.getUri();
+
+      at Object.<anonymous> (tests/setup.ts:7:15)
+
+FAIL tests/services/userService.test.ts (153.411 s)
+  ● UserService › getSettings › should handle case 1
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● UserService › getSettings › should handle case 1
+
+    MongooseError: Operation `users.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● UserService › updateSettings › should handle case 2
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● UserService › updateSettings › should handle case 2
+
+    MongooseError: Operation `users.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● UserService › deleteAccount › should handle case 3
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● UserService › deleteAccount › should handle case 3
+
+    MongooseError: Operation `users.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● UserService › exportData › should handle case 4
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● UserService › exportData › should handle case 4
+
+    MongooseError: Operation `users.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● UserService › getSettings › should handle case 5
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● UserService › getSettings › should handle case 5
+
+    MongooseError: Operation `users.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● UserService › updateSettings › should handle case 6
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● UserService › updateSettings › should handle case 6
+
+    MongooseError: Operation `users.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● UserService › deleteAccount › should handle case 7
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● UserService › deleteAccount › should handle case 7
+
+    MongooseError: Operation `users.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+  ● UserService › exportData › should handle case 8
+
+    thrown: "Exceeded timeout of 30000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    > 6 | beforeAll(async () => {
+        | ^
+      7 |     replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+
+      at Object.<anonymous> (tests/setup.ts:6:1)
+
+  ● UserService › exportData › should handle case 8
+
+    MongooseError: Operation `users.deleteMany()` buffering timed out after 10000ms
+
+      at Timeout._onTimeout (node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:142:25)
+
+
+  ● Test suite failed to run
+
+    TypeError: Cannot read properties of undefined (reading 'stop')
+
+      12 | afterAll(async () => {
+      13 |     await mongoose.disconnect();
+    > 14 |     await replSet.stop();
+         |                   ^
+      15 | });
+
+      at Object.<anonymous> (tests/setup.ts:14:19)
+
+Test Suites: 4 failed, 4 total
+Tests:       35 failed, 35 total
+Snapshots:   0 total
+Time:        471.82 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+##[error]Process completed with exit code 1.

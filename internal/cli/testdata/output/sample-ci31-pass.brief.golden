@@ -1,0 +1,2 @@
+PASSED  fixture/sample-ci31-pass @ 0000000
+  ✓ CI #31 (push, success)  https://github.com/acme/notes/actions/runs/9100000031

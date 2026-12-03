@@ -1,0 +1,8 @@
+FAILED  fixture/gh-relay-go-test-failure @
+  ✗ CI #4 (, failure)
+
+  evidence [high] zz_dogfood_failure_test.go:10: dogfood: verdict count = 1, want 2
+    at   Check (gofmt, vet, test, build) › Check, step log line 28
+    why  the failing test assertion in the failed step
+    also --- FAIL: TestDogfoodIntentionalFailure (0.00s)
+    4 other candidate lines; see `gh relay logs 45939866843`

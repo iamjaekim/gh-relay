@@ -1,0 +1,10 @@
+FAILED  fixture/sample-ci3-analyzer-cascade @ 0000000
+  ✗ CI #3 (push, failure)  https://github.com/acme/notes/actions/runs/9100000003
+
+  evidence [medium] error • Target of URI doesn't exist: 'package:notes_app/models/note_model.freezed.dart' • lib/models/note_model.dart:5:6 • uri_does_not_exist
+    at   Mobile (analyze, test) › Analyze (errors fail, warnings/infos reported), step log line 15
+    why  missing file or generated code usually causes the other errors
+    also error • Target of URI hasn't been generated: 'package:notes_app/models/note_model.g.dart' • lib/models/note_model.dart:6:6 • uri_has_not_been_generated
+    also 217 issues found. (ran in 20.4s)
+    ignored: CI result (no diagnostics of its own; it fails because other jobs failed)
+    68 other candidate lines; see `gh relay logs 9100000003`

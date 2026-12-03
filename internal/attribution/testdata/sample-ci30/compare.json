@@ -1,0 +1,57 @@
+{
+  "status": "ahead",
+  "ahead_by": 5,
+  "behind_by": 0,
+  "total_commits": 5,
+  "merge_base_commit": {
+    "sha": "71096ffa241f3d36f91a1e59e6f1bd9fcde4625f"
+  },
+  "commits": [
+    {
+      "sha": "8904962071bf71665adc957299a5206b8b938834",
+      "commit": {
+        "message": "Sample commit 1",
+        "author": {
+          "name": "Sample Author"
+        }
+      }
+    },
+    {
+      "sha": "740d20eb9fa10312ab2df0bac3dc95e0ec98d163",
+      "commit": {
+        "message": "Sample commit 2",
+        "author": {
+          "name": "Sample Author"
+        }
+      }
+    },
+    {
+      "sha": "b023073d744dd53d15f14c3059c60d045abdce0b",
+      "commit": {
+        "message": "Sample commit 3",
+        "author": {
+          "name": "Sample Author"
+        }
+      }
+    },
+    {
+      "sha": "1a7e5613ec325d7825fb4e2f4c23a22aaaf68f24",
+      "commit": {
+        "message": "Sample commit 4",
+        "author": {
+          "name": "Sample Author"
+        }
+      }
+    },
+    {
+      "sha": "4a047d8449a89fe53c0242c0de5c044d72bbea10",
+      "commit": {
+        "message": "Sample commit 5",
+        "author": {
+          "name": "Sample Author"
+        }
+      }
+    }
+  ],
+  "files": null
+}

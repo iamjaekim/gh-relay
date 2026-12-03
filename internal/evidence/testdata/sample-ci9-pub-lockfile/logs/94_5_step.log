@@ -1,0 +1,14 @@
+##[group]Run flutter pub get --enforce-lockfile 2>&1 | tee -a ../ci-mobile.log
+flutter pub get --enforce-lockfile 2>&1 | tee -a ../ci-mobile.log
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  FLUTTER_VERSION: 3.38.x
+  FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.38.10-x64/flutter
+  PUB_CACHE: /home/runner/.pub-cache
+##[endgroup]
+Retrieving dependencies failed.
+Cannot do `--enforce-lockfile` without an existing `pubspec.lock`.
+
+Try running `flutter pub get` to create `pubspec.lock`.
+Failed to update packages.
+##[error]Process completed with exit code 1.

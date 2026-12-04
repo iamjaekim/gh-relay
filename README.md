@@ -6,25 +6,11 @@ Relay is a GitHub CLI extension (`gh relay`) that takes you from "my CI is red" 
 
 **Status:** early and actively developed (v0.2). The default branch may contain changes not yet in the latest release.
 
-```text
-▰ RELAY / actions
-FAILED  acme/notes    4a047d8
-  ✗ CI #30 · failure · attempt 1 (1/1)
-  FAILURE EVIDENCE · MEDIUM · full
-  API (lint, build, test) › Test
-  MongoServerSelectionError: Missing required sub-document 'driver' in the
-  client metadata document
-  step log line 11 · first error in the failed step; every test failed (35/35),…
-  JOBS
-  Detect changes · success
-  API (lint, build, test) · failure
-    Test · failure
-  ...
-  Rerun manually: gh run rerun 9100000030 --failed
-  q quit · l logs · / search · j/k run · o GitHub · pgup/pgdn scroll · auto-refresh
-```
+![Relay offline demo showing a fictional failed CI run, searchable logs and comparison context](assets/relay-demo.gif)
 
-That is the first screen of `gh relay` with no arguments, at 80×24 (sample data from a fictional `acme/notes` repository). No run, job or step was selected by hand.
+A silent recording of Relay's offline demo. All repository names, logs and history shown are synthetic. The failure-strength label describes the evidence, not the probability of a root cause.
+
+Try it after installing v0.2.2 or later: `gh relay --demo`.
 
 ## Install
 
@@ -76,17 +62,14 @@ What to expect:
 - **Honest gaps.** Missing logs, permission or SAML SSO problems, `[skip ci]` commits and unpushed commits are stated as such, never shown as success.
 - Non-Actions checks on the commit are listed with their state; whether they are required is shown as unknown.
 
-## Try it offline (unreleased, on main)
+## Try it offline
 
-The next release adds `gh relay --demo`: explore an authored, fictional CI failure
-without a checkout, GitHub login or network requests. **v0.2.1 does not include it.**
-To try the current source with Go 1.27+:
+With v0.2.2 or later, `gh relay --demo` lets you explore an authored, fictional CI
+failure without a checkout, GitHub login or network requests. Install the
+extension first using the instructions above, then run:
 
 ```sh
-git clone https://github.com/iamjaekim/gh-relay.git
-cd gh-relay
-go build -o gh-relay .
-./gh-relay --demo
+gh relay --demo
 ```
 
 Press `l` for logs, `/` to search (try `mongo`), `esc` to go back, `c` for
@@ -94,8 +77,8 @@ comparison context and `q` to quit. Every screen says **DEMO**. The failure,
 repository, commits and history are synthetic, not observations about your code.
 Browser links, rerun hints and auto-refresh are disabled in demo mode.
 
-For noninteractive samples: `./gh-relay --demo --brief` or
-`./gh-relay --demo --json` (which includes `"demo": true`). Demo mode cannot be
+For noninteractive samples: `gh relay --demo --brief` or
+`gh relay --demo --json` (which includes `"demo": true`). Demo mode cannot be
 combined with `--repo`, `--branch`, `--run`, `--exit-status`, `logs` or `explain`.
 Quit the demo and use `gh relay` in your own checkout to inspect real CI.
 Installing Relay via `gh` still requires the normal installation prerequisites;

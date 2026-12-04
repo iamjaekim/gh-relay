@@ -35,8 +35,8 @@ When the target has no Actions run and is the merge commit of a merged PR with a
 plus optional strings `branch` and `head_sha`. `source` is `local_head`,
 `branch`, `default_branch`, or `run_id`. Explicit `--run` / `explain` wins.
 The offline `--demo` mode instead uses `source: "demo"` and the optional top-level
-`demo: true` marker. This additive mode is unreleased on main and absent from
-v0.2.1. It bypasses local repository, authentication and API lookups; synthetic
+`demo: true` marker. This additive mode is available in v0.2.2 and later; it is
+absent from v0.2.1. It bypasses local repository, authentication and API lookups; synthetic
 IDs and SHAs must not be used to query GitHub. Demo is root-command-only and
 rejects live selectors and `--exit-status`. Its simulated failed verdict exits
 0 on success, not 10. Budgeting preserves the JSON demo marker or writes no

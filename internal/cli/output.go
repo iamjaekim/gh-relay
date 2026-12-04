@@ -56,6 +56,9 @@ func writeOutput(w io.Writer, out Output, opts options) error {
 	out.Budget = OutputBudget{MaxLines: opts.maxLines, MaxBytes: opts.maxBytes, Omitted: []string{}}
 	if !opts.json {
 		var buf bytes.Buffer
+		if out.Demo {
+			fmt.Fprintln(&buf, demoNotice)
+		}
 		writeBrief(&buf, out.Resolution, out.Evidence)
 		for _, run := range out.Attribution {
 			// Name the workflow from the run itself; with several failed runs, say
@@ -253,6 +256,9 @@ func writeTextBudget(w io.Writer, b []byte, opts options) error {
 	}
 	// Keep whole lines and make omissions unmistakable. Never split UTF-8.
 	marker := []byte("[output truncated; increase --max-lines/--max-bytes]\n")
+	if opts.demo {
+		marker = []byte("DEMO: synthetic data [output truncated; increase --max-lines/--max-bytes]\n")
+	}
 	if !fits(marker, opts) {
 		return budgetError()
 	}

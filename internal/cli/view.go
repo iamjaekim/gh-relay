@@ -68,7 +68,7 @@ func (m *tuiModel) View() tea.View {
 		meta += "  ⎇ " + safe(t.Branch)
 	}
 	meta += "  " + shortSHA(safe(t.SHA))
-	header := th.headerBar(fullWidth, th.badge(label, vc), meta)
+	header := th.headerBar(fullWidth, th.badge(m.modeLabel(label), vc), meta)
 
 	var lines []string
 	add := func(s string) { lines = append(lines, ansi.Truncate(s, width, "…")) }
@@ -219,7 +219,7 @@ func (m *tuiModel) View() tea.View {
 		} else {
 			add("  " + muted.Render("Loading job detail for selected run…"))
 		}
-		if hint := runActionHint(r, m.data.details[r.ID]); hint != "" {
+		if hint := runActionHint(r, m.data.details[r.ID]); hint != "" && !m.opts.demo {
 			add("")
 			c := th.muted
 			if r.Conclusion == "action_required" {
@@ -360,7 +360,7 @@ func (m *tuiModel) footer(runs []model.Run) string {
 		if m.rangeAvailable(r) {
 			pairs = append(pairs, [2]string{"c", "range"})
 		}
-		if r.ID > 0 {
+		if r.ID > 0 && !m.opts.demo {
 			pairs = append(pairs, [2]string{"o", "GitHub"})
 		}
 		switch {
@@ -380,7 +380,11 @@ func (m *tuiModel) footer(runs []model.Run) string {
 	case m.scroll < m.maxScroll:
 		pairs = append(pairs, [2]string{"pgdn", "more"})
 	}
-	s := m.th.keys(pairs) + m.th.fg(m.th.faint).Render("   ⟳ auto-refresh")
+	suffix := "   ⟳ auto-refresh"
+	if m.opts.demo {
+		suffix = "   DEMO · offline sample"
+	}
+	s := m.th.keys(pairs) + m.th.fg(m.th.faint).Render(suffix)
 	if m.selected >= len(runs) {
 		s += m.th.fg(m.th.faint).Render(" · no run to open")
 	}

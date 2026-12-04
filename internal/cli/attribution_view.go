@@ -316,7 +316,7 @@ func (m *tuiModel) rangeView() tea.View {
 	if len(lines) > available {
 		lines = lines[m.rv.scroll : m.rv.scroll+available]
 	}
-	view := append([]string{th.headerBar(w, th.badge("RANGE", th.accent), meta)}, lines...)
+	view := append([]string{th.headerBar(w, th.badge(m.modeLabel("RANGE"), th.accent), meta)}, lines...)
 	for len(view) < h-1 {
 		view = append(view, "")
 	}

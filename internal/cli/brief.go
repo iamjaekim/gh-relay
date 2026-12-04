@@ -68,7 +68,7 @@ func writeBrief(w io.Writer, res model.Resolution, evs []model.RunEvidence) {
 		fmt.Fprintf(w, "  + %d more passed\n", passed-3)
 	}
 	for _, re := range evs {
-		writeEvidence(w, re)
+		writeEvidence(w, re, res.Target.Source == "demo")
 	}
 	if ctx := res.MergedPRChecks; ctx != nil {
 		for _, line := range mergedPRLines(ctx) {
@@ -124,7 +124,7 @@ func orderRuns(runs []model.Run) []model.Run {
 	return out
 }
 
-func writeEvidence(w io.Writer, re model.RunEvidence) {
+func writeEvidence(w io.Writer, re model.RunEvidence, demo bool) {
 	ev := re.Evidence
 	if re.Error != "" {
 		fmt.Fprintf(w, "  %s: could not load jobs: %s\n", re.Workflow, re.Error)
@@ -166,7 +166,11 @@ func writeEvidence(w io.Writer, re model.RunEvidence) {
 		fmt.Fprintf(w, "    ignored: %s (%s)\n", d.Job, d.Reason)
 	}
 	if ev.OtherCandidates > 0 {
-		fmt.Fprintf(w, "    %d other candidate lines; see `gh relay logs %d`\n", ev.OtherCandidates, re.RunID)
+		if demo {
+			fmt.Fprintf(w, "    %d other candidate lines; use l in the demo TUI to explore logs\n", ev.OtherCandidates)
+		} else {
+			fmt.Fprintf(w, "    %d other candidate lines; see `gh relay logs %d`\n", ev.OtherCandidates, re.RunID)
+		}
 	}
 }
 

@@ -76,6 +76,31 @@ What to expect:
 - **Honest gaps.** Missing logs, permission or SAML SSO problems, `[skip ci]` commits and unpushed commits are stated as such, never shown as success.
 - Non-Actions checks on the commit are listed with their state; whether they are required is shown as unknown.
 
+## Try it offline (unreleased, on main)
+
+The next release adds `gh relay --demo`: explore an authored, fictional CI failure
+without a checkout, GitHub login or network requests. **v0.2.1 does not include it.**
+To try the current source with Go 1.27+:
+
+```sh
+git clone https://github.com/iamjaekim/gh-relay.git
+cd gh-relay
+go build -o gh-relay .
+./gh-relay --demo
+```
+
+Press `l` for logs, `/` to search (try `mongo`), `esc` to go back, `c` for
+comparison context and `q` to quit. Every screen says **DEMO**. The failure,
+repository, commits and history are synthetic, not observations about your code.
+Browser links, rerun hints and auto-refresh are disabled in demo mode.
+
+For noninteractive samples: `./gh-relay --demo --brief` or
+`./gh-relay --demo --json` (which includes `"demo": true`). Demo mode cannot be
+combined with `--repo`, `--branch`, `--run`, `--exit-status`, `logs` or `explain`.
+Quit the demo and use `gh relay` in your own checkout to inspect real CI.
+Installing Relay via `gh` still requires the normal installation prerequisites;
+only running the bundled demo is offline.
+
 ## Coding agents
 
 Use `gh relay --json` or `gh relay explain <run-id> --json`. See [AGENTS.md](AGENTS.md) and the [output contract 0.2](docs/json-contract.md) for attribution fields, budgets, missing data and opt-in CI exit codes (`--exit-status`). Schema `0.2` is the default and strict `0.1` parsers must migrate.

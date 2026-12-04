@@ -17,6 +17,7 @@ Consumers must ignore unknown fields. This is a pre-v1 contract.
 | Key | Type | Meaning |
 | --- | --- | --- |
 | `schema_version` | string | Exactly `"0.2"` for this contract |
+| `demo` | optional boolean | `true` only for `--demo`: all CI results, evidence and history are synthetic; never treat them as real repository observations |
 | `target` | object | `host`, `owner`, `repo`, `sha`, optional `branch`, `source`, `local` |
 | `verdict` | string | `failed`, `running`, `passed`, `needs_approval`, `no_run`, `unknown` |
 | `runs` | array of Run | Current commit's relevant latest-attempt workflows |
@@ -33,6 +34,13 @@ When the target has no Actions run and is the merge commit of a merged PR with a
 `local` contains booleans `in_repo`, `detached`, `dirty`, `unpushed`, `skip_ci`,
 plus optional strings `branch` and `head_sha`. `source` is `local_head`,
 `branch`, `default_branch`, or `run_id`. Explicit `--run` / `explain` wins.
+The offline `--demo` mode instead uses `source: "demo"` and the optional top-level
+`demo: true` marker. This additive mode is unreleased on main and absent from
+v0.2.1. It bypasses local repository, authentication and API lookups; synthetic
+IDs and SHAs must not be used to query GitHub. Demo is root-command-only and
+rejects live selectors and `--exit-status`. Its simulated failed verdict exits
+0 on success, not 10. Budgeting preserves the JSON demo marker or writes no
+output if required fields cannot fit. Brief output is also visibly labeled.
 
 A Run contains numeric `id` (API ID), `run_number` (display number), `attempt`,
 strings `workflow`, `event`, `status`, optional `conclusion`, `head_sha`, optional

@@ -61,6 +61,13 @@ func isTTY(w io.Writer) bool {
 	return ok && term.IsTerminal(int(f.Fd())) && term.IsTerminal(int(os.Stdin.Fd()))
 }
 func startTUI(opts options, stdout io.Writer, deps Deps) error {
+	if opts.demo {
+		_, err := tea.NewProgram(newTUIModel(opts, deps), tea.WithOutput(stdout), tea.WithInput(os.Stdin)).Run()
+		if err != nil {
+			return &exitError{ExitError, err}
+		}
+		return nil
+	}
 	repo, _, _, err := resolveRepo(opts.repo, deps)
 	if err != nil {
 		return &exitError{ExitUsage, err}
@@ -85,9 +92,25 @@ func newTUIModel(opts options, deps Deps) *tuiModel {
 	m.attr = map[int64]*attrEntry{}
 	m.attribute = lookupAttribution(deps)
 	m.th = newTheme(true)
+	if opts.demo {
+		m.attribute = nil
+		m.open = nil
+		m.data = demoSnapshot().data
+		m.loaded, m.loading = true, false
+		for id, data := range m.data.details {
+			m.logs[id] = buildLogSet(data)
+		}
+		for i := range m.data.out.Attribution {
+			r := &m.data.out.Attribution[i]
+			m.attr[r.RunID] = &attrEntry{attempt: 1, res: r}
+		}
+	}
 	return m
 }
 func loadTUI(opts options, deps Deps, selectedID int64) snapshotMsg {
+	if opts.demo {
+		return demoSnapshot()
+	}
 	out, err := collectOutput(opts, deps)
 	if err != nil {
 		return snapshotMsg{err: err}
@@ -185,6 +208,9 @@ func loadTUI(opts options, deps Deps, selectedID int64) snapshotMsg {
 	return snapshotMsg{data: d}
 }
 func (m *tuiModel) Init() tea.Cmd {
+	if m.opts.demo {
+		return tea.RequestBackgroundColor
+	}
 	return tea.Batch(func() tea.Msg { return m.load(0) }, tea.RequestBackgroundColor)
 }
 func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
@@ -249,7 +275,7 @@ func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			}
 		case "o":
 			r := m.runs()
-			if m.selected < len(r) && r[m.selected].ID > 0 {
+			if !m.opts.demo && m.selected < len(r) && r[m.selected].ID > 0 {
 				return m, m.open(m.data.out.Target, r[m.selected])
 			}
 		}
@@ -274,6 +300,9 @@ func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				}
 			}
 		}
+		if m.opts.demo {
+			return m, nil
+		}
 		var attrCmds []tea.Cmd
 		if x.err == nil {
 			attrCmds = m.attributionCmds()
@@ -296,6 +325,9 @@ func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		gen := m.generation
 		return m, tea.Batch(append(attrCmds, tea.Tick(delay, func(time.Time) tea.Msg { return tickMsg{generation: gen} }))...)
 	case tickMsg:
+		if m.opts.demo {
+			return m, nil
+		}
 		if x.generation != m.generation {
 			return m, nil
 		}

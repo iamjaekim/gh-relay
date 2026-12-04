@@ -58,6 +58,7 @@ func defaultDeps() Deps {
 }
 
 type options struct {
+	demo       bool
 	json       bool
 	brief      bool
 	repo       string
@@ -89,6 +90,19 @@ func run(args []string, stdout, stderr io.Writer, deps Deps) int {
 		Args:          cobra.NoArgs,
 		SilenceUsage:  true,
 		SilenceErrors: true,
+		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
+			if opts.demo {
+				if cmd.Parent() != nil {
+					return &exitError{ExitUsage, errors.New("--demo is for the root command; try gh relay --demo")}
+				}
+				for _, name := range []string{"repo", "branch", "run", "exit-status"} {
+					if cmd.Flag(name).Changed {
+						return &exitError{ExitUsage, fmt.Errorf("--demo cannot be combined with --%s", name)}
+					}
+				}
+			}
+			return nil
+		},
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			if opts.version {
 				fmt.Fprintln(stdout, buildinfo.String())
@@ -112,6 +126,7 @@ func run(args []string, stdout, stderr io.Writer, deps Deps) int {
 	cmd.SetOut(stdout)
 	cmd.SetErr(stderr)
 	f := cmd.PersistentFlags()
+	f.BoolVar(&opts.demo, "demo", false, "explore synthetic CI evidence offline (no git, login or network)")
 	f.BoolVar(&opts.json, "json", false, "print machine-readable JSON (no TUI, no prompts)")
 	f.BoolVar(&opts.brief, "brief", false, "print a short plain-text summary and exit")
 	f.StringVarP(&opts.repo, "repo", "R", "", "repository as [HOST/]OWNER/REPO (default: current git repository)")
@@ -139,6 +154,7 @@ func run(args []string, stdout, stderr io.Writer, deps Deps) int {
 // Output is the JSON document for the root command.
 type Output struct {
 	SchemaVersion string `json:"schema_version"`
+	Demo          bool   `json:"demo,omitempty"`
 	model.Resolution
 	Evidence    []model.RunEvidence     `json:"evidence"`
 	Limits      []string                `json:"limits"`
@@ -163,7 +179,7 @@ func root(opts options, stdout io.Writer, deps Deps) error {
 	res := out.Resolution
 	// This runs only for noninteractive output. TUI still renders existing evidence
 	// without waiting; asynchronous TUI integration is a separate task.
-	if len(out.Evidence) > 0 {
+	if !opts.demo && len(out.Evidence) > 0 {
 		newAttrClient := deps.NewAttributionClient
 		if newAttrClient == nil {
 			newAttrClient = deps.NewClient
@@ -203,6 +219,9 @@ func root(opts options, stdout io.Writer, deps Deps) error {
 
 // collectOutput is the shared read-only engine for all renderers.
 func collectOutput(opts options, deps Deps) (Output, error) {
+	if opts.demo {
+		return demoSnapshot().data.out, nil
+	}
 	repo, local, matches, err := resolveRepo(opts.repo, deps)
 	if err != nil {
 		return Output{}, &exitError{ExitUsage, err}

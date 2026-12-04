@@ -180,7 +180,7 @@ func (m *tuiModel) loadLogs(r model.Run) tea.Cmd {
 		}
 	}
 	return func() tea.Msg {
-		if r.Status != "completed" && hasDetail {
+		if m.opts.demo || (r.Status != "completed" && hasDetail) {
 			return logsMsg{runID: r.ID, set: buildLogSet(detail)}
 		}
 		t := out.Target
@@ -404,7 +404,7 @@ func (m *tuiModel) logView() tea.View {
 			run = fmt.Sprintf("%s #%d · attempt %d", safe(r.Workflow), r.Number, r.Attempt)
 		}
 	}
-	add(th.headerBar(width, th.badge("LOGS", th.info), run))
+	add(th.headerBar(width, th.badge(m.modeLabel("LOGS"), th.info), run))
 	set := m.logs[lv.runID]
 	status := ""
 	switch {

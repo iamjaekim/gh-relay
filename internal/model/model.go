@@ -30,13 +30,14 @@ type LocalState struct {
 
 // Target is what Relay inspects.
 type Target struct {
-	Host   string     `json:"host"`
-	Owner  string     `json:"owner"`
-	Repo   string     `json:"repo"`
-	SHA    string     `json:"sha"`
-	Branch string     `json:"branch,omitempty"`
-	Source string     `json:"source"` // run_id | local_head | branch | default_branch
-	Local  LocalState `json:"local"`
+	PRNumber int        `json:"pr_number,omitempty"`
+	Host     string     `json:"host"`
+	Owner    string     `json:"owner"`
+	Repo     string     `json:"repo"`
+	SHA      string     `json:"sha"`
+	Branch   string     `json:"branch,omitempty"`
+	Source   string     `json:"source"` // run_id | local_head | branch | default_branch | pull_request_head
+	Local    LocalState `json:"local"`
 }
 
 // Run is one workflow run (latest attempt unless noted).

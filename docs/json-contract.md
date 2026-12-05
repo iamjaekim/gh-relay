@@ -34,6 +34,12 @@ When the target has no Actions run and is the merge commit of a merged PR with a
 `local` contains booleans `in_repo`, `detached`, `dirty`, `unpushed`, `skip_ci`,
 plus optional strings `branch` and `head_sha`. `source` is `local_head`,
 `branch`, `default_branch`, or `run_id`. Explicit `--run` / `explain` wins.
+PR selection adds `source: "pull_request_head"` and optional numeric
+`target.pr_number`. `sha` is the requested PR's exact HEAD; owner/repo remain
+the base repository that owns the returned Actions run IDs. These fields are
+additive in schema 0.2. Default invocations do not emit `pr_number`. Fork-source
+runs and synthetic merge checks are not substituted; see README PR-mode limits.
+
 The offline `--demo` mode instead uses `source: "demo"` and the optional top-level
 `demo: true` marker. This additive mode is available in v0.2.2 and later; it is
 absent from v0.2.1. It bypasses local repository, authentication and API lookups; synthetic

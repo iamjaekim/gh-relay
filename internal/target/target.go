@@ -18,6 +18,7 @@ import (
 // Input is everything target selection needs besides the API.
 type Input struct {
 	Host, Owner, Repo string
+	PRNumber          int
 	RunID             int64  // explicit run wins
 	Branch            string // explicit branch
 	Local             model.LocalState
@@ -33,7 +34,8 @@ type apiRun struct {
 		ID int64 `json:"id"`
 	} `json:"repository"`
 	PullRequests []struct {
-		Head struct {
+		Number int `json:"number"`
+		Head   struct {
 			SHA string `json:"sha"`
 		} `json:"head"`
 		Base struct {
@@ -94,8 +96,24 @@ func Resolve(in Input, api ghapi.Getter) (model.Resolution, error) {
 	}
 	repoPath := "repos/" + in.Owner + "/" + in.Repo
 	var commit commitInfo
+	var selectedPR *pullRequest
 
 	switch {
+	case in.PRNumber > 0:
+		var err error
+		selectedPR, err = getPR(api, repoPath, in.PRNumber)
+		if err != nil {
+			return res, err
+		}
+		t.SHA, t.Branch, t.Source = selectedPR.Head.SHA, selectedPR.Head.Ref, "pull_request_head"
+		t.PRNumber = in.PRNumber
+		t.Local = model.LocalState{}
+		res.Notes = append(res.Notes, fmt.Sprintf("PR #%d: inspecting exact HEAD %s in %s/%s. Synthetic merge and pull_request_target runs are not counted.", in.PRNumber, short(t.SHA), in.Owner, in.Repo))
+		if selectedPR.Head.Repo == nil {
+			res.Notes = append(res.Notes, "The PR head repository is deleted or unavailable; only checks already attached to this exact HEAD in the base repository can be inspected.")
+		} else if !strings.EqualFold(selectedPR.Head.Repo.FullName, in.Owner+"/"+in.Repo) {
+			res.Notes = append(res.Notes, "Fork PR: only base-repository Actions runs for the exact PR HEAD are counted; source-fork push runs are not included.")
+		}
 	case in.RunID != 0:
 		var r apiRun
 		if err := api.Get(fmt.Sprintf("%s/actions/runs/%d", repoPath, in.RunID), &r); err != nil {
@@ -149,8 +167,15 @@ func Resolve(in Input, api ghapi.Getter) (model.Resolution, error) {
 		if r.HeadSHA != t.SHA {
 			continue
 		}
-		if CommitEvent(r.Event) {
-			res.Runs = append(res.Runs, r.model())
+		if CommitEvent(r.Event) && (selectedPR == nil || prRunMatches(r, selectedPR)) {
+			mr := r.model()
+			if selectedPR != nil && r.Event == "pull_request" {
+				mr.PRBaseSHA = selectedPR.Base.SHA
+				mr.PRBaseRef = selectedPR.Base.Ref
+				mr.PRBaseRepo = selectedPR.Base.Repo.FullName
+				mr.PRBaseRepoSame = strings.EqualFold(mr.PRBaseRepo, in.Owner+"/"+in.Repo)
+			}
+			res.Runs = append(res.Runs, mr)
 		} else {
 			res.UnrelatedRuns = append(res.UnrelatedRuns, r.model())
 		}
@@ -161,6 +186,19 @@ func Resolve(in Input, api ghapi.Getter) (model.Resolution, error) {
 	}
 	res.Verdict = Verdict(res.Runs)
 
+	if selectedPR != nil {
+		if len(res.Runs) == 0 {
+			res.Notes = append(res.Notes, "No matching Actions run for this PR HEAD in the base repository. GitHub may show checks for a synthetic merge commit instead; Relay does not substitute those or older runs.")
+		}
+		if len(runs.WorkflowRuns) >= 100 {
+			if res.Verdict == model.VerdictPassed {
+				res.Verdict = model.VerdictUnknown
+			}
+			res.Notes = append(res.Notes, "PR-head run listing reached the 100-run safety cap; some workflows may be omitted.")
+		}
+		res.OtherChecks, res.Notes = otherChecks(api, repoPath, t.SHA, res.Notes)
+		return res, nil
+	}
 	if len(res.Runs) == 0 {
 		if t.Source == "local_head" && !t.Local.SkipCI && !t.Local.Unpushed {
 			commit, _ = getCommit(api, repoPath, t.SHA)

@@ -70,6 +70,9 @@ func (m *tuiModel) View() tea.View {
 		label, vc = "CHECKING CI", th.warn
 	}
 	meta := safe(t.Owner) + "/" + safe(t.Repo)
+	if t.PRNumber > 0 {
+		meta = fmt.Sprintf("PR #%d · ", t.PRNumber) + meta
+	}
 	if t.Branch != "" {
 		meta += "  ⎇ " + safe(t.Branch)
 	}

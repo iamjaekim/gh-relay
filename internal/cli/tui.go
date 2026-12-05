@@ -30,6 +30,7 @@ type snapshotMsg struct {
 type tickMsg struct{ generation uint64 }
 type browserMsg struct{ err error }
 type tuiModel struct {
+	sv                *shareViewState
 	jobViews          map[string]*jobViewState
 	jobSearch         bool
 	jobQueryBefore    string
@@ -130,6 +131,16 @@ func (m *tuiModel) Init() tea.Cmd {
 }
 func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch x := msg.(type) {
+	case copySummaryMsg:
+		if m.sv == x.view {
+			m.sv.copying = false
+			if x.err != nil {
+				m.sv.status = x.err.Error()
+			} else {
+				m.sv.status = "Copied. Review before sharing."
+			}
+		}
+		return m, nil
 	case tea.BackgroundColorMsg:
 		m.th = newTheme(x.IsDark())
 	case tea.WindowSizeMsg:
@@ -169,6 +180,9 @@ func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		return m, nil
 	case tea.KeyPressMsg:
+		if m.sv != nil {
+			return m.updateShare(x)
+		}
 		m.flash = ""
 		if m.jobSearch && m.lv == nil && m.rv == nil && !m.help {
 			return m.updateJobSearch(x)

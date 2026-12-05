@@ -46,6 +46,7 @@ Arrows move, `enter` opens, `esc` or `←` goes back, and `?` lists every key on
 | --- | --- |
 | `↑` / `↓` (`j` / `k`) | move between jobs on the first screen; scroll in logs |
 | `enter` | open the highlighted job's log |
+| `y` | preview a shareable summary; `enter` / `y` explicitly copies it |
 | `f` | toggle failed / all jobs (failed jobs are shown first by default) |
 | `s` | find jobs by name, case-insensitive; `enter` applies, `esc` cancels editing |
 | `esc` on the first screen | clear an applied job-name query |
@@ -104,6 +105,25 @@ combined with `--repo`, `--branch`, `--run`, `--exit-status`, `logs` or `explain
 Quit the demo and use `gh relay` in your own checkout to inspect real CI.
 Installing Relay via `gh` still requires the normal installation prerequisites;
 only running the bundled demo is offline.
+
+## Share a failure
+
+Press `y` on the first screen to preview the selected run's summary, then
+`enter` or `y` to copy it. Previewing never changes the clipboard. Review log
+text for secrets before sharing; Relay does not redact all possible secrets.
+
+For SSH/headless use, or when a clipboard helper is unavailable:
+
+```sh
+gh relay --share
+gh relay --demo --share
+```
+
+This prints plain text and never writes the clipboard. It respects `--max-lines`
+and `--max-bytes`; `--share`, `--brief` and `--json` are mutually exclusive.
+Local clipboard helpers: macOS `pbcopy`, Wayland `wl-copy`, X11 `xclip`/`xsel`,
+Windows `clip.exe` when running a locally built binary. SSH disables clipboard
+writes rather than sending OSC52 escapes. Clipboard writes time out after 3s.
 
 ## Coding agents
 

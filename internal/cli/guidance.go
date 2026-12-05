@@ -119,6 +119,7 @@ func (m *tuiModel) nextSteps(r model.Run, ev *model.Evidence, add func(string)) 
 		}
 		steps = append(steps, [2]string{"c", what})
 	}
+	steps = append(steps, [2]string{"y", "preview a shareable failure summary"})
 	if !m.opts.demo {
 		hint := runActionHint(r, m.data.details[r.ID])
 		switch {

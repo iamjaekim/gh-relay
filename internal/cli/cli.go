@@ -38,6 +38,7 @@ const SchemaVersion = "0.2"
 
 // Deps are the external lookups, replaceable in tests.
 type Deps struct {
+	CopyText             func(string) error
 	TokenLookup          ghauth.TokenLookup
 	CurrentRepo          func() (repository.Repository, error)
 	Git                  gitstate.Runner
@@ -58,6 +59,7 @@ func defaultDeps() Deps {
 }
 
 type options struct {
+	share      bool
 	demo       bool
 	json       bool
 	brief      bool
@@ -101,6 +103,9 @@ func run(args []string, stdout, stderr io.Writer, deps Deps) int {
 					}
 				}
 			}
+			if opts.share && cmd.Name() == "logs" {
+				return &exitError{ExitUsage, errors.New("--share is not supported by logs")}
+			}
 			return nil
 		},
 		RunE: func(cmd *cobra.Command, _ []string) error {
@@ -108,13 +113,13 @@ func run(args []string, stdout, stderr io.Writer, deps Deps) int {
 				fmt.Fprintln(stdout, buildinfo.String())
 				return nil
 			}
-			if opts.json && opts.brief {
-				return &exitError{ExitUsage, errors.New("--json and --brief cannot be combined")}
+			if (opts.json && opts.brief) || (opts.share && (opts.json || opts.brief)) {
+				return &exitError{ExitUsage, errors.New("choose only one of --json, --brief and --share")}
 			}
 			if opts.maxLines < 1 || opts.maxBytes < 1 || opts.runID < 0 {
 				return &exitError{ExitUsage, errors.New("output budgets must be positive and run ID must not be negative")}
 			}
-			if !opts.json && !opts.brief && !opts.exitStatus && isTTY(stdout) {
+			if !opts.json && !opts.brief && !opts.share && !opts.exitStatus && isTTY(stdout) {
 				return startTUI(opts, stdout, deps)
 			}
 			return root(opts, stdout, deps)
@@ -128,6 +133,7 @@ func run(args []string, stdout, stderr io.Writer, deps Deps) int {
 	f := cmd.PersistentFlags()
 	f.BoolVar(&opts.demo, "demo", false, "explore synthetic CI evidence offline (no git, login or network)")
 	f.BoolVar(&opts.json, "json", false, "print machine-readable JSON (no TUI, no prompts)")
+	f.BoolVar(&opts.share, "share", false, "print a reviewable human-shareable summary (never copies automatically)")
 	f.BoolVar(&opts.brief, "brief", false, "print a short plain-text summary and exit")
 	f.StringVarP(&opts.repo, "repo", "R", "", "repository as [HOST/]OWNER/REPO (default: current git repository)")
 	f.StringVarP(&opts.branch, "branch", "b", "", "inspect the latest commit of this remote branch instead of local HEAD")
@@ -163,8 +169,8 @@ type Output struct {
 }
 
 func root(opts options, stdout io.Writer, deps Deps) error {
-	if opts.json && opts.brief {
-		return &exitError{ExitUsage, errors.New("--json and --brief cannot be combined")}
+	if (opts.json && opts.brief) || (opts.share && (opts.json || opts.brief)) {
+		return &exitError{ExitUsage, errors.New("choose only one of --json, --brief and --share")}
 	}
 	if opts.maxLines < 1 || opts.maxBytes < 1 {
 		return &exitError{ExitUsage, errors.New("output budgets must be positive")}
@@ -179,7 +185,7 @@ func root(opts options, stdout io.Writer, deps Deps) error {
 	res := out.Resolution
 	// This runs only for noninteractive output. TUI still renders existing evidence
 	// without waiting; asynchronous TUI integration is a separate task.
-	if !opts.demo && len(out.Evidence) > 0 {
+	if !opts.demo && !opts.share && len(out.Evidence) > 0 {
 		newAttrClient := deps.NewAttributionClient
 		if newAttrClient == nil {
 			newAttrClient = deps.NewClient

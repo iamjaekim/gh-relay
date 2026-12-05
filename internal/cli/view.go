@@ -15,6 +15,9 @@ import (
 const runsPanelWidth = 30
 
 func (m *tuiModel) View() tea.View {
+	if m.sv != nil {
+		return m.shareView()
+	}
 	if m.help {
 		return m.helpView()
 	}

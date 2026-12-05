@@ -98,6 +98,9 @@ func (m *tuiModel) openFocused() tea.Cmd {
 
 func (m *tuiModel) updateOverview(x tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	switch x.String() {
+	case "y":
+		m.openShare()
+		return m, nil
 	case "q", "ctrl+c":
 		return m, tea.Quit
 	case "down", "j":
@@ -170,6 +173,7 @@ var helpRows = [][3]string{
 	{"← →", "[ ]", "switch run on this commit"},
 	{"f", "", "toggle failed / all jobs"},
 	{"s", "", "find job by name (esc clears)"},
+	{"y", "", "preview share summary; enter copies"},
 	{"l", "", "open logs at the evidence line"},
 	{"/", "", "search the logs"},
 	{"c", "", "show the compared commit range"},

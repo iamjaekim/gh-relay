@@ -106,6 +106,27 @@ Quit the demo and use `gh relay` in your own checkout to inspect real CI.
 Installing Relay via `gh` still requires the normal installation prerequisites;
 only running the bundled demo is offline.
 
+## Inspect a pull request without checkout
+
+```sh
+gh relay --pr 123
+gh relay -R OWNER/REPO --pr 123
+gh relay -R OWNER/REPO --pr 123 --share
+```
+
+PR mode resolves the requested PR's **exact current HEAD SHA**, not your local
+checkout or a synthetic merge commit. It works with TUI, `--brief`, `--share`,
+and `--json`. `--pr` cannot be combined with `--run`, `--branch`, `--demo`, or
+subcommands. Use `-R` to run outside a checkout or inspect another repository.
+
+For fork PRs, Relay inspects base-repository Actions runs on the exact PR HEAD;
+source-fork push runs are not included. `pull_request_target`, merge-queue runs,
+other PRs' associated runs and nonmatching SHAs are excluded. If only synthetic
+merge checks exist, Relay says no matching HEAD run rather than showing those
+as a pass. A deleted source fork can still have inspectable base-repository
+runs. At the 100-run listing cap, an otherwise passing result becomes unknown.
+The normal non-PR mode keeps its existing event-selection behaviour.
+
 ## Share a failure
 
 Press `y` on the first screen to preview the selected run's summary, then

@@ -40,6 +40,9 @@ func shareSummary(out Output, r model.Run) string {
 		fmt.Fprintf(&b, " (%s)", shareField(t.Branch, 120))
 	}
 	fmt.Fprintln(&b)
+	if t.PRNumber > 0 {
+		fmt.Fprintf(&b, "PR: #%d (exact HEAD)\n", t.PRNumber)
+	}
 	if r.ID != 0 {
 		fmt.Fprintf(&b, "Run: %s #%d, attempt %d | %s\n", shareField(r.Workflow, 200), r.Number, r.Attempt, shareField(firstNonEmpty(r.Conclusion, r.Status), 60))
 	}

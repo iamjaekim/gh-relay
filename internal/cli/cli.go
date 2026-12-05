@@ -59,6 +59,7 @@ func defaultDeps() Deps {
 }
 
 type options struct {
+	prNumber   int
 	share      bool
 	demo       bool
 	json       bool
@@ -97,10 +98,18 @@ func run(args []string, stdout, stderr io.Writer, deps Deps) int {
 				if cmd.Parent() != nil {
 					return &exitError{ExitUsage, errors.New("--demo is for the root command; try gh relay --demo")}
 				}
-				for _, name := range []string{"repo", "branch", "run", "exit-status"} {
+				for _, name := range []string{"repo", "branch", "run", "pr", "exit-status"} {
 					if cmd.Flag(name).Changed {
 						return &exitError{ExitUsage, fmt.Errorf("--demo cannot be combined with --%s", name)}
 					}
+				}
+			}
+			if cmd.Flag("pr").Changed {
+				if opts.prNumber <= 0 {
+					return &exitError{ExitUsage, errors.New("--pr must be a positive PR number")}
+				}
+				if cmd.Parent() != nil || cmd.Flag("run").Changed || cmd.Flag("branch").Changed {
+					return &exitError{ExitUsage, errors.New("--pr cannot be combined with --run, --branch or a subcommand")}
 				}
 			}
 			if opts.share && cmd.Name() == "logs" {
@@ -137,6 +146,7 @@ func run(args []string, stdout, stderr io.Writer, deps Deps) int {
 	f.BoolVar(&opts.brief, "brief", false, "print a short plain-text summary and exit")
 	f.StringVarP(&opts.repo, "repo", "R", "", "repository as [HOST/]OWNER/REPO (default: current git repository)")
 	f.StringVarP(&opts.branch, "branch", "b", "", "inspect the latest commit of this remote branch instead of local HEAD")
+	f.IntVar(&opts.prNumber, "pr", 0, "inspect exact PR HEAD checks without checking out the branch")
 	f.Int64Var(&opts.runID, "run", 0, "inspect this workflow run ID (not the run number)")
 	f.IntVar(&opts.maxLines, "max-lines", 200, "maximum serialized output lines")
 	f.IntVar(&opts.maxBytes, "max-bytes", 65536, "maximum serialized output bytes (UTF-8)")
@@ -291,7 +301,7 @@ func resolveOutput(opts options, deps Deps) (model.Resolution, ghapi.Getter, err
 	}
 	res, err := target.Resolve(target.Input{
 		Host: repo.Host, Owner: repo.Owner, Repo: repo.Name,
-		RunID: opts.runID, Branch: opts.branch, Local: local, LocalMatches: matches,
+		RunID: opts.runID, PRNumber: opts.prNumber, Branch: opts.branch, Local: local, LocalMatches: matches,
 	}, client)
 	if err != nil {
 		return model.Resolution{}, nil, &exitError{ExitError, err}

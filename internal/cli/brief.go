@@ -42,6 +42,9 @@ func shortSHA(s string) string {
 func writeBrief(w io.Writer, res model.Resolution, evs []model.RunEvidence) {
 	t := res.Target
 	where := shortSHA(t.SHA)
+	if t.PRNumber > 0 {
+		where = fmt.Sprintf("PR #%d · ", t.PRNumber) + where
+	}
 	if t.Branch != "" {
 		where += " on " + t.Branch
 	}

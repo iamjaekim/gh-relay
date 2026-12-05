@@ -26,6 +26,7 @@ func TestFirstScreenSaysWhatWhereNext(t *testing.T) {
 			t.Fatalf("unexpected %q in\n%s", jargon, v)
 		}
 	}
+	key(m, 'f', "f") // Reveal the passing demo job.
 	m.Update(tea.KeyPressMsg{Code: tea.KeyDown})
 	if v := plainScreen(m); strings.Contains(v, "enter  read") {
 		t.Fatalf("passing job focused, enter has nothing to read:\n%s", v)

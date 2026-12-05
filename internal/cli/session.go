@@ -196,7 +196,9 @@ func (m *tuiModel) applyDetail(x detailMsg) {
 	}
 	for _, r := range m.data.out.Runs {
 		if runKey(x.target, r) == runKey(x.target, x.run) {
+			m.rememberJobFocus()
 			m.session.addRun(&m.data, r, x.data, x.err)
+			m.restoreJobFocus()
 			m.seedLogs()
 			return
 		}

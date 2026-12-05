@@ -46,6 +46,9 @@ Arrows move, `enter` opens, `esc` or `←` goes back, and `?` lists every key on
 | --- | --- |
 | `↑` / `↓` (`j` / `k`) | move between jobs on the first screen; scroll in logs |
 | `enter` | open the highlighted job's log |
+| `f` | toggle failed / all jobs (failed jobs are shown first by default) |
+| `s` | find jobs by name, case-insensitive; `enter` applies, `esc` cancels editing |
+| `esc` on the first screen | clear an applied job-name query |
 | `←` / `→` (`[` / `]`) | switch between workflow runs on this commit |
 | `l` | full failed-step logs, opened at the evidence line |
 | `/` | search the fetched logs (case-insensitive); `↓`/`enter` next match, `↑` previous |
@@ -58,6 +61,15 @@ Arrows move, `enter` opens, `esc` or `←` goes back, and `?` lists every key on
 | `esc` / `←` | back |
 | `?` | all keys |
 | `q` | quit |
+
+The job list starts with failed jobs when any exist (including a failed step
+inside a still-running job); otherwise it shows all jobs. The header shows the
+active mode and matching/total count, for example `JOBS · Failed · 2/50`.
+Press `f` for all jobs, `s` to find a job by name, then `enter` to apply the query
+and `enter` again to open the highlighted log. `Esc` cancels editing; outside
+the editor it clears the applied query. `Ctrl+U` clears the draft. Filters stay
+with each run/attempt while switching or refreshing, and never change collected
+evidence or JSON/brief output. `/` still searches **log contents**, not job names.
 
 What to expect:
 
@@ -77,9 +89,12 @@ extension first using the instructions above, then run:
 gh relay --demo
 ```
 
-Press `enter` for the failing job's log, `/` to search (try `mongo`), `esc` to
-go back, `↓` to move to the next job, `c` for comparison context, `?` for all
-keys and `q` to quit. Every screen says **DEMO**. The failure,
+Press `f` to show all jobs (the demo starts with failures only), `s` to find
+jobs by name (try `api`), then `enter` to apply and `enter` again for the
+highlighted job's log. `/` searches log contents (try `mongo`); `esc` goes back.
+Use `↑↓` to move between visible jobs, `c` for comparison context, `?` for all
+keys and `q` to quit. The job query stays applied until `esc` clears it on the
+first screen. Every screen says **DEMO**. The failure,
 repository, commits and history are synthetic, not observations about your code.
 Browser links, rerun hints and auto-refresh are disabled in demo mode.
 

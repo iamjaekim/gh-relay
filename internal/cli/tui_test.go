@@ -207,8 +207,8 @@ func TestCurrentRunFooter(t *testing.T) {
 		count, selected int
 		want, absent    []string
 	}{
-		{0, 0, []string{"q quit", "? keys", "no run to open"}, []string{"enter open log", "/ search", "o GitHub", "←→ run", "pgdn"}},
-		{1, 0, []string{"q quit", "? keys", "enter open log", "/ search", "o GitHub"}, []string{"←→ run", "↑↓ job", "pgdn"}},
+		{0, 0, []string{"q quit", "? keys", "no run to open"}, []string{"enter open log", "/ logs", "o GitHub", "←→ run", "pgdn"}},
+		{1, 0, []string{"q quit", "? keys", "enter open log", "/ logs", "o GitHub"}, []string{"←→ run", "↑↓ job", "pgdn"}},
 		{2, 0, []string{"enter open log", "←→ run"}, nil},
 		{2, 1, []string{"←→ run"}, []string{"enter open log"}},
 	} {

@@ -70,7 +70,7 @@ func TestFooterHidesLogsWithoutJobs(t *testing.T) {
 	m := sampleTUI()
 	m.width, m.height = 80, 24
 	m.data.details[4] = model.RunData{}
-	if v := ansi.Strip(m.View().Content); strings.Contains(v, "l logs") || strings.Contains(v, "/ search") {
+	if v := ansi.Strip(m.View().Content); strings.Contains(v, "l logs") || strings.Contains(v, "/ logs") {
 		t.Fatal(v)
 	}
 }

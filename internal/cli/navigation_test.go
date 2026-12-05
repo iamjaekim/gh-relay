@@ -42,6 +42,7 @@ func focusedRow(t *testing.T, m *tuiModel) string {
 
 func TestArrowsMoveVisibleJobFocus(t *testing.T) {
 	m := twoJobTUI()
+	key(m, 'f', "f") // Show all, including the passing Docs job.
 	if r := focusedRow(t, m); !strings.Contains(r, "Backend") {
 		t.Fatal(r)
 	}
@@ -86,6 +87,7 @@ func TestEnterOpensFocusedJobLog(t *testing.T) {
 	if m.lv != nil {
 		t.Fatal("left must go back from logs")
 	}
+	key(m, 'f', "f") // Show all after returning from the log.
 	key(m, tea.KeyDown)
 	key(m, tea.KeyEnter)
 	if m.lv != nil || !strings.Contains(ansi.Strip(m.View().Content), "Docs passed, so there is no failure log") {
@@ -164,6 +166,7 @@ func TestRangeViewLeftGoesBack(t *testing.T) {
 
 func TestDemoArrowEnterEscFlow(t *testing.T) {
 	m := newTUIModel(options{demo: true}, offlineDeps(t))
+	key(m, 'f', "f") // Demo starts with only its failed job visible.
 	m.width, m.height = 80, 24
 	if r := focusedRow(t, m); !strings.Contains(r, "API (test)") {
 		t.Fatal(r)

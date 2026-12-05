@@ -14,8 +14,8 @@ import (
 // left goes back, ? lists every key, q quits. Letter shortcuts stay as
 // accelerators for people who already know them.
 
-// focusJobs returns the selected run's jobs in display order.
-func (m *tuiModel) focusJobs() []model.Job {
+// allJobs returns the selected run's complete job list in display order.
+func (m *tuiModel) allJobs() []model.Job {
 	rs := m.runs()
 	if m.selected >= len(rs) {
 		return nil
@@ -28,7 +28,7 @@ func (m *tuiModel) focusJobs() []model.Job {
 }
 
 func jobHasFailureLog(j model.Job) bool {
-	return j.Status != "completed" || j.Conclusion == "failure" || j.Conclusion == "timed_out"
+	return j.Status != "completed" || failedJob(j)
 }
 
 func (m *tuiModel) selectRun(dir int) tea.Cmd {
@@ -37,9 +37,11 @@ func (m *tuiModel) selectRun(dir int) tea.Cmd {
 	if next < 0 || next >= n {
 		return nil
 	}
+	m.rememberJobFocus()
 	m.selected = next
 	m.scroll = 0
-	m.focus = 0
+	m.jobSearch = false
+	m.restoreJobFocus()
 	return m.loadSelectionIfNeeded()
 }
 
@@ -52,6 +54,7 @@ func (m *tuiModel) moveFocus(dir int) {
 		return
 	}
 	m.focus = next
+	m.rememberJobFocus()
 	m.followFocus = true
 }
 
@@ -64,6 +67,10 @@ func (m *tuiModel) openFocused() tea.Cmd {
 	}
 	jobs := m.focusJobs()
 	if len(jobs) == 0 {
+		if len(m.allJobs()) > 0 {
+			m.flash = "No matching job. Press s to search, Esc to clear, or f to change the filter."
+			return nil
+		}
 		if m.logsAvailable(rs[m.selected]) {
 			return m.openLogView(false)
 		}
@@ -111,6 +118,15 @@ func (m *tuiModel) updateOverview(x tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		m.scroll = 0
 	case "end", "G":
 		m.scroll = m.maxScroll
+	case "f":
+		m.toggleJobFilter()
+	case "s":
+		if v := m.jobView(); v != nil {
+			m.jobSearch = true
+			m.jobQueryBefore = v.query
+			m.jobSearchKey = jobViewKey(m.data.out.Target, m.runs()[m.selected])
+			m.followFocus = true
+		}
 	case "l":
 		return m, m.openLogView(false)
 	case "/":
@@ -128,8 +144,11 @@ func (m *tuiModel) updateOverview(x tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 			return m, m.open(m.data.out.Target, r[m.selected])
 		}
 	case "esc":
-		// Already at the top level; say so instead of doing nothing.
-		m.flash = "Press q to quit."
+		if v := m.jobView(); v != nil && v.query != "" {
+			m.changeJobQuery("")
+		} else {
+			m.flash = "Press q to quit."
+		}
 	}
 	return m, nil
 }
@@ -149,6 +168,8 @@ var helpRows = [][3]string{
 	{"↑ ↓", "j k", "move between jobs"},
 	{"enter", "", "open the highlighted job's log"},
 	{"← →", "[ ]", "switch run on this commit"},
+	{"f", "", "toggle failed / all jobs"},
+	{"s", "", "find job by name (esc clears)"},
 	{"l", "", "open logs at the evidence line"},
 	{"/", "", "search the logs"},
 	{"c", "", "show the compared commit range"},

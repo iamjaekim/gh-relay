@@ -176,17 +176,7 @@ func (m *tuiModel) chipParts(r model.Run, d attribution.Decision) (string, strin
 		}
 		return "ALSO FAILING ON " + branch, detail, th.warn
 	}
-	if st := d.Streak; st != nil && st.ObservedFailedRuns > 1 {
-		at := ""
-		if !st.BoundaryObserved {
-			at = "at least "
-		}
-		return "UNKNOWN", fmt.Sprintf("failing since %s #%d · %s%d runs", wf, st.OldestRunNumber, at, st.ObservedFailedRuns), th.muted
-	}
-	if b := d.Baseline; b != nil {
-		return "UNKNOWN", fmt.Sprintf("base unverified since %s #%d (%s)", wf, b.RunNumber, safe(b.Conclusion)), th.muted
-	}
-	return "UNKNOWN", "no comparable base run", th.muted
+	return "UNKNOWN", unknownDetail(wf, d), th.muted
 }
 
 // attrChip is one line inside the evidence card. Loading and errors are quiet

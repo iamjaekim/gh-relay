@@ -38,7 +38,7 @@ func TestRunActionHint(t *testing.T) {
 	m.data.out.Runs[0].Conclusion = "action_required"
 	m.data.out.Verdict = model.VerdictNeedsApproval
 	m.data.details[4] = model.RunData{}
-	if v := ansi.Strip(m.View().Content); strings.Contains(v, "gh run rerun") || !strings.Contains(v, "Needs approval on GitHub") {
+	if v := ansi.Strip(m.View().Content); strings.Contains(v, "gh run rerun") || !strings.Contains(v, "open GitHub to approve it") {
 		t.Fatal(v)
 	}
 }

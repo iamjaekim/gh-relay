@@ -173,7 +173,7 @@ gh relay logs <run-id> --failed --max-lines 200
 gh relay watch <run-id> --format ndjson
 ```
 
-- `j/k`: move between runs; evidence updates with the selection.
+- `←/→`: move between runs; evidence updates with the selection. (Shipped later: `↑/↓` moves job focus and `enter` opens its log.)
 - `/`: search the logs fetched so far; partial logs state the searched range. `Enter` / `Shift+Enter` move between matches. "No matches" is distinct from "nothing to search".
 - `o`: open the selection on GitHub. `q`: quit.
 - When stdout is not a terminal, never start the TUI. Default to concise plain text; structured output requires `--json`.

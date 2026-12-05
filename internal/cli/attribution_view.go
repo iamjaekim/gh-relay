@@ -216,7 +216,7 @@ func (m *tuiModel) updateRange(x tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	switch x.String() {
 	case "q", "ctrl+c":
 		return m, tea.Quit
-	case "esc", "backspace", "c":
+	case "esc", "backspace", "left", "c":
 		m.rv = nil
 	case "j", "down":
 		m.rv.scroll++
@@ -320,10 +320,11 @@ func (m *tuiModel) rangeView() tea.View {
 	for len(view) < h-1 {
 		view = append(view, "")
 	}
-	pairs := [][2]string{{"esc", "back"}, {"q", "quit"}}
+	pairs := [][2]string{{"esc", "back"}}
 	if maxScroll > 0 {
-		pairs = append(pairs, [2]string{"j/k", "scroll"})
+		pairs = append(pairs, [2]string{"↑↓", "scroll"})
 	}
+	pairs = append(pairs, [2]string{"?", "keys"}, [2]string{"q", "quit"})
 	view = append(view, ansi.Truncate(th.keys(pairs), w, "…"))
 	return newAltView(strings.Join(view, "\n"))
 }

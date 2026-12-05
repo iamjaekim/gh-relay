@@ -40,18 +40,23 @@ gh relay --run <run-id> -R owner/repo   # a specific run (API run ID, not the #n
 gh relay explain <run-id> --json --max-lines 200
 ```
 
+Arrows move, `enter` opens, `esc` or `←` goes back, and `?` lists every key on any screen.
+
 | Key | Action |
 | --- | --- |
-| `j` / `k` | switch between workflow runs on this commit |
+| `↑` / `↓` (`j` / `k`) | move between jobs on the first screen; scroll in logs |
+| `enter` | open the highlighted job's log |
+| `←` / `→` (`[` / `]`) | switch between workflow runs on this commit |
 | `l` | full failed-step logs, opened at the evidence line |
-| `/` | search the fetched logs (case-insensitive) |
-| `enter` / `n`, `shift+enter` / `N` | next / previous match (`N` where the terminal cannot send `shift+enter`) |
+| `/` | search the fetched logs (case-insensitive); `↓`/`enter` next match, `↑` previous |
+| `n`, `shift+enter` / `N` | next / previous match (`N` where the terminal cannot send `shift+enter`) |
 | `tab` | next job log, for example matrix legs with the same failure |
 | `e` | back to the evidence line |
 | `c` | open the compared commit range, when available |
 | `o` | open the run on GitHub |
 | `pgup` / `pgdn` | scroll |
-| `esc` | back |
+| `esc` / `←` | back |
+| `?` | all keys |
 | `q` | quit |
 
 What to expect:
@@ -72,8 +77,9 @@ extension first using the instructions above, then run:
 gh relay --demo
 ```
 
-Press `l` for logs, `/` to search (try `mongo`), `esc` to go back, `c` for
-comparison context and `q` to quit. Every screen says **DEMO**. The failure,
+Press `enter` for the failing job's log, `/` to search (try `mongo`), `esc` to
+go back, `↓` to move to the next job, `c` for comparison context, `?` for all
+keys and `q` to quit. Every screen says **DEMO**. The failure,
 repository, commits and history are synthetic, not observations about your code.
 Browser links, rerun hints and auto-refresh are disabled in demo mode.
 

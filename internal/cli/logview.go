@@ -65,6 +65,9 @@ type logViewState struct {
 	matches    []int // row indexes
 	cur        int
 	positioned bool
+	// jobID opens the log at this job's first section instead of the
+	// primary evidence, when the user picked another job with enter.
+	jobID int64
 }
 
 // buildLogSet turns fetched logs into folded, searchable rows.
@@ -255,7 +258,16 @@ func (m *tuiModel) positionAtPrimary() {
 		return
 	}
 	m.lv.positioned = true
-	if p := m.primaryFor(m.lv.runID); p != nil {
+	p := m.primaryFor(m.lv.runID)
+	if m.lv.jobID != 0 && (p == nil || p.JobID != m.lv.jobID) {
+		for _, sec := range set.sections {
+			if sec.jobID == m.lv.jobID {
+				m.lv.offset = sec.startRow
+				return
+			}
+		}
+	}
+	if p != nil {
 		if r := set.rowFor(p.JobID, p.Step, p.Source, p.Line); r >= 0 {
 			m.lv.offset = max(0, r-3)
 		}
@@ -272,9 +284,12 @@ func (m *tuiModel) updateLog(x tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		switch key {
 		case "esc":
 			lv.searching = false
-		case "enter":
+		case "enter", "down":
 			lv.searching = false
 			m.jump(1)
+		case "up":
+			lv.searching = false
+			m.jump(-1)
 		case "backspace":
 			if r := []rune(lv.query); len(r) > 0 {
 				lv.query = string(r[:len(r)-1])
@@ -293,7 +308,7 @@ func (m *tuiModel) updateLog(x tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	switch key {
 	case "q", "ctrl+c":
 		return m, tea.Quit
-	case "esc", "backspace":
+	case "esc", "backspace", "left":
 		m.lv = nil
 		return m, nil
 	case "/":
@@ -505,9 +520,14 @@ func (m *tuiModel) logView() tea.View {
 	if m.keyDisambiguation {
 		prev = [2]string{"shift+enter/N", "prev"}
 	}
-	footer := th.keys([][2]string{{"esc", "back"}, {"/", "search"}, {"enter/n", "next"}, prev, {"tab", "next job log"}, {"e", "evidence"}, {"q", "quit"}})
+	pairs := [][2]string{{"esc", "back"}, {"↑↓", "scroll"}, {"/", "search"}}
+	if len(lv.matches) > 0 {
+		pairs = append(pairs, [2]string{"enter/n", "next"}, prev)
+	}
+	pairs = append(pairs, [2]string{"tab", "next job"}, [2]string{"e", "evidence"}, [2]string{"?", "keys"}, [2]string{"q", "quit"})
+	footer := th.keys(pairs)
 	if lv.searching {
-		footer = " " + th.fg(th.accent).Bold(true).Render("/") + safe(lv.query) + th.fg(th.accent).Render("▌") + muted.Render("   enter find · esc cancel")
+		footer = " " + th.fg(th.accent).Bold(true).Render("/") + safe(lv.query) + th.fg(th.accent).Render("▌") + muted.Render("   enter/↓ next · ↑ previous · esc stop typing")
 	}
 	add(footer)
 	return newAltView(strings.Join(lines, "\n"))

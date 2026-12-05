@@ -51,11 +51,11 @@ func TestTUIAtTerminalSizes(t *testing.T) {
 }
 func TestTUIKeySelectionAndRefreshError(t *testing.T) {
 	m := sampleTUI()
-	m.Update(tea.KeyPressMsg{Code: 'j', Text: "j"})
+	m.Update(tea.KeyPressMsg{Code: tea.KeyRight})
 	if m.selected != 1 {
 		t.Fatal(m.selected)
 	}
-	m.Update(tea.KeyPressMsg{Code: 'k', Text: "k"})
+	m.Update(tea.KeyPressMsg{Code: tea.KeyLeft})
 	if m.selected != 0 {
 		t.Fatal(m.selected)
 	}
@@ -207,10 +207,10 @@ func TestCurrentRunFooter(t *testing.T) {
 		count, selected int
 		want, absent    []string
 	}{
-		{0, 0, []string{"q quit", "no run to open"}, []string{"l logs", "/ search", "o GitHub", "next run", "previous run", "pgdn"}},
-		{1, 0, []string{"q quit", "l logs", "/ search", "o GitHub"}, []string{"next run", "previous run", "j/k", "pgdn"}},
-		{2, 0, []string{"j next run"}, []string{"previous run"}},
-		{2, 1, []string{"k previous run"}, []string{"next run"}},
+		{0, 0, []string{"q quit", "? keys", "no run to open"}, []string{"enter open log", "/ search", "o GitHub", "←→ run", "pgdn"}},
+		{1, 0, []string{"q quit", "? keys", "enter open log", "/ search", "o GitHub"}, []string{"←→ run", "↑↓ job", "pgdn"}},
+		{2, 0, []string{"enter open log", "←→ run"}, nil},
+		{2, 1, []string{"←→ run"}, []string{"enter open log"}},
 	} {
 		m := sampleTUI()
 		m.data.out.Runs = m.data.out.Runs[:tc.count]

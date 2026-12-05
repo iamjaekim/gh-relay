@@ -54,6 +54,12 @@ type tuiModel struct {
 	attr      map[int64]*attrEntry
 	attribute func(model.Target, model.Run, model.RunEvidence) attrMsg
 	rv        *rangeViewState
+	// focus is the highlighted job of the selected run, in orderJobs order.
+	// Arrow keys move it; enter opens its log.
+	focus       int
+	followFocus bool
+	help        bool
+	flash       string
 }
 
 func isTTY(w io.Writer) bool {
@@ -233,52 +239,21 @@ func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case attrMsg:
 		m.applyAttr(x)
 	case tea.KeyPressMsg:
+		m.flash = ""
+		if m.help {
+			return m.updateHelp(x)
+		}
+		if x.String() == "?" && (m.lv == nil || !m.lv.searching) {
+			m.help = true
+			return m, nil
+		}
 		if m.rv != nil {
 			return m.updateRange(x)
 		}
 		if m.lv != nil {
 			return m.updateLog(x)
 		}
-		switch x.String() {
-		case "q", "ctrl+c":
-			return m, tea.Quit
-		case "j", "down":
-			if m.selected+1 >= len(m.data.out.Runs) {
-				break
-			}
-			m.selected++
-			m.scroll = 0
-			if cmd := m.loadSelectionIfNeeded(); cmd != nil {
-				return m, cmd
-			}
-		case "k", "up":
-			if m.selected == 0 {
-				break
-			}
-			m.selected--
-			m.scroll = 0
-			if cmd := m.loadSelectionIfNeeded(); cmd != nil {
-				return m, cmd
-			}
-		case "pgdown":
-			m.scroll = min(m.maxScroll, m.scroll+max(1, m.height-5))
-		case "pgup":
-			m.scroll = max(0, m.scroll-max(1, m.height-5))
-		case "l":
-			return m, m.openLogView(false)
-		case "/":
-			return m, m.openLogView(true)
-		case "c":
-			r := m.runs()
-			if m.selected < len(r) && m.rangeAvailable(r[m.selected]) {
-				m.rv = &rangeViewState{runID: r[m.selected].ID}
-			}
-		case "o":
-			r := m.runs()
-			if !m.opts.demo && m.selected < len(r) && r[m.selected].ID > 0 {
-				return m, m.open(m.data.out.Target, r[m.selected])
-			}
-		}
+		return m.updateOverview(x)
 	case snapshotMsg:
 		m.loading = false
 		m.loaded = true
@@ -293,12 +268,18 @@ func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.data = x.data
 			m.err = ""
 			m.selected = 0
+			kept := false
 			for i, r := range m.runs() {
 				if r.ID == old {
 					m.selected = i
+					kept = true
 					break
 				}
 			}
+			if !kept {
+				m.focus = 0
+			}
+			m.focus = min(m.focus, max(0, len(m.focusJobs())-1))
 		}
 		if m.opts.demo {
 			return m, nil

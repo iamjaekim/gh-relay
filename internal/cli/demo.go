@@ -26,7 +26,11 @@ func demoSnapshot() snapshotMsg {
 		{Number: 1, Name: "Install", Status: "completed", Conclusion: "success"},
 		{Number: 2, Name: "Test", Status: "completed", Conclusion: "failure"},
 	}}
-	data := model.RunData{Run: r, Jobs: []model.Job{job}, Gaps: []model.LogGap{}, Logs: []model.Log{{JobID: job.ID, Step: 2, Source: "step", Complete: true, Lines: []string{
+	web := model.Job{ID: 9200000002, RunID: r.ID, Attempt: 1, Name: "Web (build)", Status: "completed", Conclusion: "success", Steps: []model.Step{
+		{Number: 1, Name: "Install", Status: "completed", Conclusion: "success"},
+		{Number: 2, Name: "Build", Status: "completed", Conclusion: "success"},
+	}}
+	data := model.RunData{Run: r, Jobs: []model.Job{job, web}, Gaps: []model.LogGap{}, Logs: []model.Log{{JobID: job.ID, Step: 2, Source: "step", Complete: true, Lines: []string{
 		"> notes-api@1.0.0 test",
 		"> jest --runInBand",
 		"",

@@ -14,8 +14,6 @@ import (
 	"github.com/charmbracelet/x/ansi"
 	"golang.org/x/term"
 
-	"github.com/iamjaekim/gh-relay/internal/evidence"
-	"github.com/iamjaekim/gh-relay/internal/fetch"
 	"github.com/iamjaekim/gh-relay/internal/ghapi"
 	"github.com/iamjaekim/gh-relay/internal/model"
 )
@@ -32,6 +30,9 @@ type snapshotMsg struct {
 type tickMsg struct{ generation uint64 }
 type browserMsg struct{ err error }
 type tuiModel struct {
+	session           *tuiSession
+	detailBusy        bool
+	revision          uint64
 	waiting           bool
 	scroll            int
 	maxScroll         int
@@ -92,7 +93,8 @@ func startTUI(opts options, stdout io.Writer, deps Deps) error {
 }
 func newTUIModel(opts options, deps Deps) *tuiModel {
 	m := &tuiModel{opts: opts, deps: deps, width: 80, height: 24, loading: true}
-	m.load = func(id int64) snapshotMsg { return loadTUI(opts, deps, id) }
+	m.session = newTUISession(opts, deps)
+	m.load = m.session.load
 	m.open = openRun
 	m.logs = map[int64]*logSet{}
 	m.attr = map[int64]*attrEntry{}
@@ -114,104 +116,7 @@ func newTUIModel(opts options, deps Deps) *tuiModel {
 	return m
 }
 func loadTUI(opts options, deps Deps, selectedID int64) snapshotMsg {
-	if opts.demo {
-		return demoSnapshot()
-	}
-	out, err := collectOutput(opts, deps)
-	if err != nil {
-		return snapshotMsg{err: err}
-	}
-	d := tuiData{out: out, details: map[int64]model.RunData{}, errors: map[int64]string{}}
-	if len(out.Runs) == 0 {
-		return snapshotMsg{data: d}
-	}
-	t := out.Target
-	api, err := deps.NewClient(t.Host)
-	if err != nil {
-		return snapshotMsg{data: d, err: err}
-	}
-	raw, err := deps.NewRaw(t.Host)
-	if err != nil {
-		return snapshotMsg{data: d, err: err}
-	}
-	f := &fetch.Fetcher{API: api, Raw: raw, Owner: t.Owner, Repo: t.Repo}
-	// Bound load, show an explicit cap. Prioritize failed then running runs.
-	runs := orderRuns(out.Runs)
-	if selectedID != 0 {
-		for i, r := range runs {
-			if r.ID == selectedID && i > 0 {
-				runs = append([]model.Run{r}, append(runs[:i], runs[i+1:]...)...)
-				break
-			}
-		}
-	}
-	if len(runs) > 3 {
-		d.out.Limits = append(d.out.Limits, "Job detail loaded for up to 3 runs; select another to load it.")
-		runs = runs[:3]
-	}
-	for _, r := range runs {
-		jobs, e := f.Jobs(r.ID, r.Attempt)
-		if e != nil {
-			d.errors[r.ID] = e.Error()
-			continue
-		}
-		data := model.RunData{Run: r, Jobs: jobs, Logs: []model.Log{}, Gaps: []model.LogGap{}}
-		// The shared engine analyzes only its first three failures. Fetch the
-		// selected failure on demand even if it falls outside that cap.
-		hasEvidence := false
-		for _, ev := range d.out.Evidence {
-			if ev.RunID == r.ID {
-				hasEvidence = true
-				break
-			}
-		}
-		if r.ID == selectedID && !hasEvidence && r.Status == "completed" && (r.Conclusion == "failure" || r.Conclusion == "timed_out" || r.Conclusion == "startup_failure") {
-			failed, e := f.Collect(r)
-			if e != nil {
-				d.out.Evidence = append(d.out.Evidence, model.RunEvidence{RunID: r.ID, Workflow: r.Workflow, URL: r.URL, Error: e.Error(), Evidence: evidence.Analyze(model.RunData{})})
-			} else {
-				d.out.Evidence = append(d.out.Evidence, model.RunEvidence{RunID: r.ID, Workflow: r.Workflow, URL: r.URL, Jobs: failed.Jobs, Evidence: evidence.Analyze(failed)})
-			}
-		}
-		// In a running job, a completed failed step may already have an accessible
-		// step log even though the whole job log is still unavailable.
-		if r.Status != "completed" {
-			for _, j := range jobs {
-				for _, s := range j.FailedSteps() {
-					lg, gap := f.StepLog(j, s)
-					if gap != nil {
-						data.Gaps = append(data.Gaps, *gap)
-					} else {
-						data.Logs = append(data.Logs, *lg)
-					}
-				}
-			}
-			if len(data.Logs) > 0 || len(data.Gaps) > 0 {
-				ev := evidence.Analyze(data)
-				d.out.Evidence = append(d.out.Evidence, model.RunEvidence{RunID: r.ID, Workflow: r.Workflow, URL: r.URL, Evidence: ev})
-			}
-			for index, j := range jobs {
-				if index >= 3 {
-					break
-				}
-				if j.Status == "completed" {
-					continue
-				}
-				for i := len(j.Steps) - 1; i >= 0; i-- {
-					s := j.Steps[i]
-					if s.Status == "completed" && s.Conclusion == "success" {
-						lg, _ := f.StepLog(j, s)
-						if lg != nil {
-							data.Logs = append(data.Logs, *lg)
-						}
-						break
-					}
-				}
-			}
-		}
-		d.details[r.ID] = data
-	}
-	return snapshotMsg{data: d}
+	return newTUISession(opts, deps).load(selectedID)
 }
 func (m *tuiModel) Init() tea.Cmd {
 	if m.opts.demo {
@@ -229,6 +134,18 @@ func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.KeyboardEnhancementsMsg:
 		m.keyDisambiguation = x.SupportsKeyDisambiguation()
 	case logsMsg:
+		if x.set != nil && x.set.attempt > 0 {
+			valid := false
+			for _, r := range m.data.out.Runs {
+				if r.ID == x.runID && r.Attempt == x.set.attempt && r.Status == x.set.status {
+					valid = true
+					break
+				}
+			}
+			if !valid {
+				return m, nil
+			}
+		}
 		m.logs[x.runID] = x.set
 		if m.lv != nil && m.lv.runID == x.runID {
 			m.positionAtPrimary()
@@ -236,6 +153,10 @@ func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				m.refreshMatches()
 			}
 		}
+	case detailMsg:
+		m.detailBusy = false
+		m.applyDetail(x)
+		return m, tea.Batch(m.nextDetail(), tea.Batch(m.attributionCmds()...))
 	case attrMsg:
 		m.applyAttr(x)
 	case tea.KeyPressMsg:
@@ -265,7 +186,9 @@ func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			if m.selected < len(rs) {
 				old = rs[m.selected].ID
 			}
+			m.revision++
 			m.data = x.data
+			m.seedLogs()
 			m.err = ""
 			m.selected = 0
 			kept := false
@@ -285,6 +208,7 @@ func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m, nil
 		}
 		var attrCmds []tea.Cmd
+		attrCmds = append(attrCmds, m.nextDetail())
 		if x.err == nil {
 			attrCmds = m.attributionCmds()
 			if cmd := m.loadSelectionIfNeeded(); cmd != nil {

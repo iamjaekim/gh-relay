@@ -7,6 +7,7 @@ Run in a repository clone to inspect **local HEAD**, not the latest branch run:
 gh relay --json
 gh relay explain <run-id> -R owner/repo --json --max-lines 1 --max-bytes 32768
 gh relay --brief
+gh relay -R owner/repo --pr 123 --json
 gh relay --json --exit-status
 ```
 
@@ -55,3 +56,18 @@ If intentionally changing the contract, review each diff before regenerating:
 UPDATE_GOLDEN=1 go test ./internal/cli -run TestOutputGoldens
 go test ./...
 ```
+
+## v0.3 PR selection and human handoff
+
+`--pr N` selects exact PR HEAD in the base repository without checkout. It is
+mutually exclusive with `--run`, `--branch`, subcommands and `--demo`. Inspect
+`target.source == "pull_request_head"` and optional numeric `target.pr_number`.
+Fork-source push and synthetic-merge checks are not substituted; read notes
+before interpreting no-run or unknown as success. Schema remains 0.2; accept
+additive fields and source values. Normal default targeting remains local HEAD.
+
+For a human-readable handoff use `--share` (mutually exclusive with JSON/brief).
+It prints bounded plain text and never writes the clipboard. The TUI's y preview
+requires another explicit Enter/y to copy locally; SSH disables that clipboard
+write. Review evidence for secrets before sending it anywhere. These commands
+do not send messages or change CI.

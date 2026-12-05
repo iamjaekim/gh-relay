@@ -6,7 +6,7 @@ Relay is a GitHub CLI extension (`gh relay`) that takes you from "my CI is red" 
 
 **Status:** early and actively developed (v0.2). The default branch may contain changes not yet in the latest release.
 
-![Relay offline demo showing a fictional failed CI run, searchable logs and comparison context](assets/relay-demo.gif)
+![Relay offline demo: a fictional failed CI run with where to look first and what to do next, its log, search, the key list and comparison context](assets/relay-demo.gif)
 
 A silent recording of Relay's offline demo. All repository names, logs and history shown are synthetic. The failure-strength label describes the evidence, not the probability of a root cause.
 

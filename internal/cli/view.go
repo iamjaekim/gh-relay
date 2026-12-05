@@ -98,9 +98,12 @@ func (m *tuiModel) View() tea.View {
 		if len(runs) > 1 {
 			pos = fmt.Sprintf(" · run %d of %d (←→)", m.selected+1, len(runs))
 		}
-		add("  " + th.fg(rc).Bold(true).Render(stateGlyph(r.Status, r.Conclusion)) + " " + lipgloss.NewStyle().Bold(true).Render(fmt.Sprintf("%s #%d", safe(r.Workflow), r.Number)) +
-			muted.Render(fmt.Sprintf("  %s · attempt %d%s", safe(firstNonEmpty(r.Conclusion, r.Status)), r.Attempt, pos)))
-		add("")
+		attempt := ""
+		if r.Attempt > 1 {
+			attempt = fmt.Sprintf(" · attempt %d", r.Attempt)
+		}
+		add("  " + th.fg(rc).Bold(true).Render(stateGlyph(r.Status, r.Conclusion)) + " " + lipgloss.NewStyle().Bold(true).Render(fmt.Sprintf("%s #%d %s", safe(r.Workflow), r.Number, runVerb(r))) +
+			muted.Render(attempt+pos))
 		var ev *model.Evidence
 		var evErr string
 		for _, re := range out.Evidence {
@@ -112,6 +115,18 @@ func (m *tuiModel) View() tea.View {
 		}
 		cardW := width - 2
 		inner := max(4, cardW-4)
+		failedJobs := 0
+		for _, j := range m.focusJobs() {
+			if j.Conclusion == "failure" || j.Conclusion == "timed_out" {
+				failedJobs++
+			}
+		}
+		if ev == nil && evErr == "" {
+			if s := situation(r, failedJobs); s != "" {
+				add("  " + s)
+			}
+		}
+		add("")
 		switch {
 		case evErr != "":
 			note("Evidence unavailable: " + safe(evErr))
@@ -121,11 +136,17 @@ func (m *tuiModel) View() tea.View {
 				border = th.warn
 			}
 			where := lipgloss.NewStyle().Bold(true).Render(safe(ev.Primary.Job) + " › " + safe(ev.Primary.StepName))
-			body := []string{spread(where, th.meter(string(ev.Strength)), inner)}
+			if inner >= 48 {
+				where = th.fg(th.accent).Bold(true).Render("Look here first: ") + where
+			}
+			body := []string{spread(ansi.Truncate(where, max(4, inner-lipgloss.Width(th.meter(string(ev.Strength)))-1), "…"), th.meter(string(ev.Strength)), inner)}
 			for _, l := range strings.Split(ansi.Wrap(safe(ev.Primary.Text), inner, ""), "\n") {
 				body = append(body, lipgloss.NewStyle().Bold(true).Foreground(th.text).Render(l))
 			}
-			why := fmt.Sprintf("%s log line %d · %s · %s coverage", safe(ev.Primary.Source), ev.Primary.Line, safe(ev.Reason), safe(ev.Coverage))
+			why := fmt.Sprintf("line %d of the %s log · %s", ev.Primary.Line, safe(ev.Primary.Source), safe(ev.Reason))
+			if ev.Coverage != "" && ev.Coverage != "full" {
+				why += " · " + safe(ev.Coverage) + " log coverage"
+			}
 			wrapped := strings.Split(ansi.Wrap(why, inner, ""), "\n")
 			if len(wrapped) > 2 {
 				wrapped = append(wrapped[:1], ansi.Truncate(strings.Join(wrapped[1:], " "), inner, "…"))
@@ -151,7 +172,7 @@ func (m *tuiModel) View() tea.View {
 				note(safe(lim))
 			}
 		case ev != nil:
-			body := []string{lipgloss.NewStyle().Bold(true).Render("Evidence unavailable")}
+			body := []string{lipgloss.NewStyle().Bold(true).Render("Relay could not pick a line to look at")}
 			for _, l := range strings.Split(ansi.Wrap(safe(ev.Reason), inner, ""), "\n") {
 				body = append(body, muted.Render(l))
 			}
@@ -162,6 +183,7 @@ func (m *tuiModel) View() tea.View {
 				note(safe(lim))
 			}
 		}
+		m.nextSteps(r, ev, add)
 		for _, c := range out.OtherChecks {
 			add("  " + th.fg(th.stateColor("completed", c.State)).Render("◇") + " " + safe(c.Name) + muted.Render(" · "+safe(c.State)+" · required unknown · "+safe(c.URL)))
 		}
@@ -181,7 +203,9 @@ func (m *tuiModel) View() tea.View {
 					}
 				}
 			}
-			add("")
+			if len(lines) > 0 && lines[len(lines)-1] != "" {
+				add("")
+			}
 			add("  " + th.rule(width-4, "JOBS"))
 			if len(d.Jobs) == 0 {
 				add("  " + muted.Render("No jobs reported yet."))
@@ -233,14 +257,6 @@ func (m *tuiModel) View() tea.View {
 			note("Jobs unavailable: " + safe(er))
 		} else {
 			add("  " + muted.Render("Loading job detail for selected run…"))
-		}
-		if hint := runActionHint(r, m.data.details[r.ID]); hint != "" && !m.opts.demo {
-			add("")
-			c := th.muted
-			if r.Conclusion == "action_required" {
-				c = th.approve
-			}
-			add("  " + th.fg(c).Render("↻ "+hint))
 		}
 	} else if out.Verdict != model.VerdictNoRun || len(out.Notes) == 0 {
 		add("  " + muted.Render("No current workflow runs."))

@@ -42,8 +42,8 @@ func TestAttributionChipPerClass(t *testing.T) {
 		{"also-differ", attribution.Decision{Class: attribution.AlsoOnBase, Strength: "medium", Reasons: []string{"The observed primary failure signatures differ."}, Baseline: &attribution.Baseline{RunNumber: 41, Branch: "main"}}, []string{"ALSO FAILING ON MAIN", "different error"}},
 		{"flaky-attempt", attribution.Decision{Class: attribution.Flaky, Strength: "high", Flaky: &attribution.FlakyEvidence{Source: "attempt", Attempt: 1}}, []string{"FLAKY", "passed on attempt 1", "same commit"}},
 		{"flaky-run", attribution.Decision{Class: attribution.Flaky, Strength: "medium", Flaky: &attribution.FlakyEvidence{Source: "run", RunNumber: 59, Event: "push"}}, []string{"FLAKY", "passed in CI #59 (push)"}},
-		{"unknown", attribution.Decision{Class: attribution.Unknown, Strength: "unknown", Baseline: base}, []string{"UNKNOWN", "base unverified since CI #24"}},
-		{"unknown-none", attribution.Decision{Class: attribution.Unknown, Strength: "unknown"}, []string{"UNKNOWN", "no comparable base run"}},
+		{"unknown", attribution.Decision{Class: attribution.Unknown, Strength: "unknown", Baseline: base}, []string{"UNKNOWN", "CI #24 passed, but it is not a verified base"}},
+		{"unknown-none", attribution.Decision{Class: attribution.Unknown, Strength: "unknown"}, []string{"UNKNOWN", "no earlier run to compare"}},
 		{"streak", attribution.Decision{Class: attribution.Unknown, Strength: "unknown", Streak: &attribution.RedStreak{ObservedFailedRuns: 3, OldestRunNumber: 41}}, []string{"UNKNOWN", "failing since CI #41", "at least 3 runs"}},
 	}
 	for _, tc := range cases {

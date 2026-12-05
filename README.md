@@ -4,13 +4,13 @@
 
 Relay is a GitHub CLI extension (`gh relay`) that takes you from "my CI is red" to the lines that explain it, for the commit you are on. Humans get a terminal UI. Coding agents and scripts get a structured CLI. It is read-only: it never reruns, cancels or dispatches anything.
 
-**Status:** early and actively developed (v0.2). The default branch may contain changes not yet in the latest release.
+**Status:** early and actively developed (v0.3). The default branch may contain changes not yet in the latest release.
 
 ![Relay offline demo: a fictional failed CI run with where to look first and what to do next, its log, search, the key list and comparison context](assets/relay-demo.gif)
 
 A silent recording of Relay's offline demo. All repository names, logs and history shown are synthetic. The failure-strength label describes the evidence, not the probability of a root cause.
 
-Try it after installing v0.2.2 or later: `gh relay --demo`.
+Try it after installing: `gh relay --demo`. New in **v0.3.0**: job filtering/search, share-summary preview/copy, direct PR inspection, and faster first evidence. See [release notes](docs/releases/v0.3.0.md).
 
 ## Install
 

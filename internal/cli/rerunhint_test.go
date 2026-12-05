@@ -45,7 +45,7 @@ func TestRunActionHint(t *testing.T) {
 
 func TestShiftEnterHintFollowsTerminalSupport(t *testing.T) {
 	m := sampleTUI()
-	m.lv = &logViewState{runID: 4}
+	m.lv = &logViewState{runID: 4, matches: []int{1}}
 	if v := ansi.Strip(m.View().Content); strings.Contains(v, "shift+enter") || !strings.Contains(v, "N prev") {
 		t.Fatal(v)
 	}

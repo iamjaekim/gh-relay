@@ -15,6 +15,9 @@ import (
 const runsPanelWidth = 30
 
 func (m *tuiModel) View() tea.View {
+	if m.help {
+		return m.helpView()
+	}
 	if m.rv != nil {
 		return m.rangeView()
 	}
@@ -71,10 +74,14 @@ func (m *tuiModel) View() tea.View {
 	header := th.headerBar(fullWidth, th.badge(m.modeLabel(label), vc), meta)
 
 	var lines []string
+	focusLine := -1
 	add := func(s string) { lines = append(lines, ansi.Truncate(s, width, "…")) }
 	note := func(s string) { add("  " + th.fg(th.warn).Bold(true).Render("!") + " " + s) }
 	info := func(s string) { add("  " + th.fg(th.info).Render("›") + " " + muted.Render(s)) }
 	add("")
+	if m.flash != "" {
+		add("  " + th.fg(th.info).Bold(true).Render("› "+m.flash))
+	}
 	if m.err != "" {
 		add("  " + th.fg(th.fail).Render("✗ Refresh failed; showing last successful snapshot: "+safe(m.err)))
 	}
@@ -89,7 +96,7 @@ func (m *tuiModel) View() tea.View {
 		rc := th.stateColor(r.Status, r.Conclusion)
 		pos := ""
 		if len(runs) > 1 {
-			pos = fmt.Sprintf(" · run %d of %d", m.selected+1, len(runs))
+			pos = fmt.Sprintf(" · run %d of %d (←→)", m.selected+1, len(runs))
 		}
 		add("  " + th.fg(rc).Bold(true).Render(stateGlyph(r.Status, r.Conclusion)) + " " + lipgloss.NewStyle().Bold(true).Render(fmt.Sprintf("%s #%d", safe(r.Workflow), r.Number)) +
 			muted.Render(fmt.Sprintf("  %s · attempt %d%s", safe(firstNonEmpty(r.Conclusion, r.Status)), r.Attempt, pos)))
@@ -183,8 +190,8 @@ func (m *tuiModel) View() tea.View {
 			for _, j := range d.Jobs {
 				nameW = max(nameW, lipgloss.Width(safe(j.Name)))
 			}
-			nameW = min(nameW, max(10, width-22))
-			for _, j := range orderJobs(d.Jobs) {
+			nameW = min(nameW, max(10, width-24))
+			for ji, j := range orderJobs(d.Jobs) {
 				jc := th.stateColor(j.Status, j.Conclusion)
 				name := ansi.Truncate(safe(j.Name), nameW, "…")
 				name += strings.Repeat(" ", max(0, nameW-lipgloss.Width(name)))
@@ -194,7 +201,15 @@ func (m *tuiModel) View() tea.View {
 				} else {
 					name = muted.Render(name)
 				}
-				add("  " + th.fg(jc).Bold(true).Render(stateGlyph(j.Status, j.Conclusion)) + " " + name + "  " + th.fg(jc).Render(safe(firstNonEmpty(j.Conclusion, j.Status))))
+				cursor := "  "
+				if ji == m.focus {
+					cursor = th.fg(th.accent).Bold(true).Render("▸ ")
+					plain := ansi.Strip(name)
+					trimmed := strings.TrimRight(plain, " ")
+					name = lipgloss.NewStyle().Bold(true).Underline(true).Render(trimmed) + strings.Repeat(" ", len(plain)-len(trimmed))
+					focusLine = len(lines)
+				}
+				add(cursor + th.fg(jc).Bold(true).Render(stateGlyph(j.Status, j.Conclusion)) + " " + name + "  " + th.fg(jc).Render(safe(firstNonEmpty(j.Conclusion, j.Status))))
 				pending := 0
 				for _, s := range j.Steps {
 					if s.Status == "pending" || s.Status == "queued" || s.Status == "waiting" {
@@ -267,11 +282,19 @@ func (m *tuiModel) View() tea.View {
 	available := max(1, height-2)
 	if len(lines) > available {
 		m.maxScroll = len(lines) - available
+		if m.followFocus && focusLine >= 0 {
+			if focusLine < m.scroll {
+				m.scroll = focusLine
+			} else if focusLine >= m.scroll+available {
+				m.scroll = focusLine - available + 1
+			}
+		}
 		m.scroll = min(m.scroll, m.maxScroll)
 		lines = lines[m.scroll : m.scroll+available]
 	} else {
 		m.scroll = 0
 	}
+	m.followFocus = false
 	if side {
 		panel := m.runsPanel(runs, min(available, 3+2*max(1, len(runs))))
 		for len(lines) < len(panel) {
@@ -351,25 +374,27 @@ func (m *tuiModel) logsAvailable(r model.Run) bool {
 }
 
 func (m *tuiModel) footer(runs []model.Run) string {
-	pairs := [][2]string{{"q", "quit"}}
+	pairs := [][2]string{{"q", "quit"}, {"?", "keys"}}
 	if m.selected < len(runs) {
 		r := runs[m.selected]
+		jobs := m.focusJobs()
+		if len(jobs) > 0 && jobHasFailureLog(jobs[min(m.focus, len(jobs)-1)]) || len(jobs) == 0 && m.logsAvailable(r) {
+			pairs = append(pairs, [2]string{"enter", "open log"})
+		}
+		if len(jobs) > 1 {
+			pairs = append(pairs, [2]string{"↑↓", "job"})
+		}
+		if len(runs) > 1 {
+			pairs = append(pairs, [2]string{"←→", "run"})
+		}
 		if m.logsAvailable(r) {
-			pairs = append(pairs, [2]string{"l", "logs"}, [2]string{"/", "search"})
+			pairs = append(pairs, [2]string{"/", "search"})
 		}
 		if m.rangeAvailable(r) {
 			pairs = append(pairs, [2]string{"c", "range"})
 		}
 		if r.ID > 0 && !m.opts.demo {
 			pairs = append(pairs, [2]string{"o", "GitHub"})
-		}
-		switch {
-		case m.selected > 0 && m.selected+1 < len(runs):
-			pairs = append(pairs, [2]string{"j/k", "run"})
-		case m.selected > 0:
-			pairs = append(pairs, [2]string{"k", "previous run"})
-		case m.selected+1 < len(runs):
-			pairs = append(pairs, [2]string{"j", "next run"})
 		}
 	}
 	switch {

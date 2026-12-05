@@ -53,6 +53,9 @@ func ciExitCode(v model.Verdict) int {
 }
 
 func writeOutput(w io.Writer, out Output, opts options) error {
+	if opts.share {
+		return writeTextBudget(w, []byte(shareSummary(out, firstShareRun(out))), opts)
+	}
 	out.Budget = OutputBudget{MaxLines: opts.maxLines, MaxBytes: opts.maxBytes, Omitted: []string{}}
 	if !opts.json {
 		var buf bytes.Buffer

@@ -63,7 +63,7 @@ What to expect:
 
 - **HEAD-exact.** Relay reports CI for the commit you have checked out, never "the latest run on the branch". An older run is shown only as labeled history.
 - **Evidence and conservative attribution.** Evidence strength (`high`, `medium`, `low`, `unknown`) says how directly the log supports the line, not the probability of a cause. For failed jobs, `NEW`, `ALSO_ON_BASE`, `FLAKY`, or `UNKNOWN` compares observed job history; it does not prove what broke CI. An unverified relevant base stays `UNKNOWN`. The TUI loads attribution after the evidence and shows `c` when a comparison range is available.
-- **Live.** The screen refreshes on its own with conditional API requests. Completed-step logs appear while the job is still running; a running step's log is labeled "not available yet". Right after a push Relay rechecks briefly before saying no run exists.
+- **Live.** The selected run loads first; other run details fill in afterward. Completed-attempt logs are reused in memory for the session. The TUI fetches up to 12 failure logs per run with four workers and marks omitted logs explicitly (open GitHub for the rest). `--json` and `--brief` keep their full collection semantics. The screen refreshes on its own with conditional API requests. Completed-step logs appear while the job is still running; a running step's log is labeled "not available yet". Right after a push Relay rechecks briefly before saying no run exists.
 - **Honest gaps.** Missing logs, permission or SAML SSO problems, `[skip ci]` commits and unpushed commits are stated as such, never shown as success.
 - Non-Actions checks on the commit are listed with their state; whether they are required is shown as unknown.
 

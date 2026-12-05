@@ -28,6 +28,9 @@ type Fetcher struct {
 	Raw   Downloader
 	Owner string
 	Repo  string
+	// Parallelism and MaxLogs are opt-in TUI bounds. Zero preserves the CLI contract.
+	Parallelism int
+	MaxLogs     int
 }
 
 func (f *Fetcher) repo() string { return "repos/" + f.Owner + "/" + f.Repo }

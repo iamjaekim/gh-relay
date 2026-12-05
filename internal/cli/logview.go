@@ -20,6 +20,7 @@ const maxPrevAttempts = 2
 // lines are folded into one row with a repeat count; the raw line numbers
 // stay visible so nothing is hidden without a trace.
 type logRow struct {
+	jobID   int64
 	header  bool
 	section int
 	text    string
@@ -46,10 +47,14 @@ type attemptNote struct {
 }
 
 type logSet struct {
-	rows     []logRow
-	sections []logSection
-	attempts []attemptNote
-	err      string
+	sourceLogs []model.Log
+	compared   bool
+	attempt    int
+	status     string
+	rows       []logRow
+	sections   []logSection
+	attempts   []attemptNote
+	err        string
 }
 
 type logsMsg struct {
@@ -110,7 +115,7 @@ func buildLogSet(d model.RunData) *logSet {
 	for _, g := range d.Gaps {
 		j := names[g.JobID]
 		t := fmt.Sprintf("==> %s [log unavailable: %s]", safe(label(j, g.Step)), safe(g.Reason))
-		set.rows = append(set.rows, logRow{header: true, section: -1, text: t, lower: strings.ToLower(t)})
+		set.rows = append(set.rows, logRow{jobID: g.JobID, header: true, section: -1, text: t, lower: strings.ToLower(t)})
 	}
 	return set
 }
@@ -175,6 +180,7 @@ func (s *logSet) rowFor(jobID int64, step int, source string, line int) int {
 // the refresh loop already fetched.
 func (m *tuiModel) loadLogs(r model.Run) tea.Cmd {
 	deps, out := m.deps, m.data.out
+	session, demo := m.session, m.opts.demo
 	detail, hasDetail := m.data.details[r.ID]
 	var primary *model.Candidate
 	for _, re := range out.Evidence {
@@ -183,8 +189,11 @@ func (m *tuiModel) loadLogs(r model.Run) tea.Cmd {
 		}
 	}
 	return func() tea.Msg {
-		if m.opts.demo || (r.Status != "completed" && hasDetail) {
-			return logsMsg{runID: r.ID, set: buildLogSet(detail)}
+		if demo || (r.Status != "completed" && hasDetail) {
+			set := buildLogSet(detail)
+			set.attempt = r.Attempt
+			set.status = r.Status
+			return logsMsg{runID: r.ID, set: set}
 		}
 		t := out.Target
 		api, err := deps.NewClient(t.Host)
@@ -196,11 +205,26 @@ func (m *tuiModel) loadLogs(r model.Run) tea.Cmd {
 			return logsMsg{runID: r.ID, set: &logSet{err: err.Error()}}
 		}
 		f := &fetch.Fetcher{API: api, Raw: raw, Owner: t.Owner, Repo: t.Repo}
-		d, err := f.Collect(r)
+		if session != nil {
+			f.Parallelism = tuiLogWorkers
+			f.MaxLogs = tuiLogLimit
+		}
+		var d model.RunData
+		if hasDetail && (len(detail.Logs) > 0 || len(detail.Gaps) > 0) {
+			d = detail
+		} else if session != nil {
+			d, err = session.collect(t, r)
+		} else {
+			d, err = f.Collect(r)
+		}
 		if err != nil {
 			return logsMsg{runID: r.ID, set: &logSet{err: err.Error()}}
 		}
 		set := buildLogSet(d)
+		set.sourceLogs = d.Logs
+		set.attempt = r.Attempt
+		set.status = r.Status
+		set.compared = true
 		if r.Attempt > 1 && primary != nil {
 			for a := r.Attempt - 1; a >= 1 && a >= r.Attempt-maxPrevAttempts; a-- {
 				prev := r
@@ -235,8 +259,12 @@ func (m *tuiModel) openLogView(search bool) tea.Cmd {
 	}
 	r := rs[m.selected]
 	m.lv = &logViewState{runID: r.ID, searching: search}
-	if _, ok := m.logs[r.ID]; ok && r.Status == "completed" {
+	if set, ok := m.logs[r.ID]; ok && r.Status == "completed" && (set.attempt == 0 || set.attempt == r.Attempt) {
 		m.positionAtPrimary()
+		if r.Attempt > 1 && !set.compared {
+			set.compared = true
+			return m.loadLogs(r)
+		}
 		return nil
 	}
 	return m.loadLogs(r)
@@ -266,6 +294,15 @@ func (m *tuiModel) positionAtPrimary() {
 				return
 			}
 		}
+		for i, row := range set.rows {
+			if row.header && row.jobID == m.lv.jobID {
+				m.lv.offset = i
+				return
+			}
+		}
+		// Never silently substitute another job's evidence for a missing log.
+		m.lv.offset = 0
+		return
 	}
 	if p != nil {
 		if r := set.rowFor(p.JobID, p.Step, p.Source, p.Line); r >= 0 {

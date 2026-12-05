@@ -222,31 +222,18 @@ func collectOutput(opts options, deps Deps) (Output, error) {
 	if opts.demo {
 		return demoSnapshot().data.out, nil
 	}
-	repo, local, matches, err := resolveRepo(opts.repo, deps)
+	res, client, err := resolveOutput(opts, deps)
 	if err != nil {
-		return Output{}, &exitError{ExitUsage, err}
+		return Output{}, err
 	}
-	if _, err := ghauth.Check(repo.Host, deps.TokenLookup); err != nil {
-		return Output{}, &exitError{ExitAuth, err}
-	}
-	client, err := deps.NewClient(repo.Host)
-	if err != nil {
-		return Output{}, &exitError{ExitError, err}
-	}
-	res, err := target.Resolve(target.Input{
-		Host: repo.Host, Owner: repo.Owner, Repo: repo.Name,
-		RunID: opts.runID, Branch: opts.branch, Local: local, LocalMatches: matches,
-	}, client)
-	if err != nil {
-		return Output{}, &exitError{ExitError, err}
-	}
+	repo := res.Target
 	evs := []model.RunEvidence{}
 	if res.Verdict == model.VerdictFailed {
 		raw, err := deps.NewRaw(repo.Host)
 		if err != nil {
 			return Output{}, &exitError{ExitError, err}
 		}
-		evs = analyzeFailures(&fetch.Fetcher{API: client, Raw: raw, Owner: repo.Owner, Repo: repo.Name}, res.Runs)
+		evs = analyzeFailures(&fetch.Fetcher{API: client, Raw: raw, Owner: repo.Owner, Repo: repo.Repo}, res.Runs)
 	}
 	out := Output{SchemaVersion: SchemaVersion, Resolution: res, Evidence: evs, Limits: []string{}}
 	failedRuns := 0
@@ -280,4 +267,28 @@ func resolveRepo(flag string, deps Deps) (repository.Repository, model.LocalStat
 		return current, local, false, errors.New("not in a GitHub repository: run inside a clone or pass --repo OWNER/REPO")
 	}
 	return current, local, true, nil
+}
+
+// resolveOutput intentionally does not download logs. The TUI can load one
+// selected run before spending time on other failures.
+func resolveOutput(opts options, deps Deps) (model.Resolution, ghapi.Getter, error) {
+	repo, local, matches, err := resolveRepo(opts.repo, deps)
+	if err != nil {
+		return model.Resolution{}, nil, &exitError{ExitUsage, err}
+	}
+	if _, err := ghauth.Check(repo.Host, deps.TokenLookup); err != nil {
+		return model.Resolution{}, nil, &exitError{ExitAuth, err}
+	}
+	client, err := deps.NewClient(repo.Host)
+	if err != nil {
+		return model.Resolution{}, nil, &exitError{ExitError, err}
+	}
+	res, err := target.Resolve(target.Input{
+		Host: repo.Host, Owner: repo.Owner, Repo: repo.Name,
+		RunID: opts.runID, Branch: opts.branch, Local: local, LocalMatches: matches,
+	}, client)
+	if err != nil {
+		return model.Resolution{}, nil, &exitError{ExitError, err}
+	}
+	return res, client, nil
 }

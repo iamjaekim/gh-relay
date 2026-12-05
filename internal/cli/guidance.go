@@ -109,7 +109,7 @@ func (m *tuiModel) nextSteps(r model.Run, ev *model.Evidence, add func(string)) 
 		default:
 			steps = append(steps, [2]string{"enter", "read the log of " + safe(j.Name)})
 		}
-	} else if m.logsAvailable(r) && r.Status == "completed" && r.Conclusion != "action_required" {
+	} else if len(m.allJobs()) == 0 && m.logsAvailable(r) && r.Status == "completed" && r.Conclusion != "action_required" {
 		steps = append(steps, [2]string{"enter", "read the failed logs"})
 	}
 	if m.rangeAvailable(r) {

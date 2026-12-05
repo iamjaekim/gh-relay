@@ -116,8 +116,8 @@ func (m *tuiModel) View() tea.View {
 		cardW := width - 2
 		inner := max(4, cardW-4)
 		failedJobs := 0
-		for _, j := range m.focusJobs() {
-			if j.Conclusion == "failure" || j.Conclusion == "timed_out" {
+		for _, j := range m.allJobs() {
+			if failedJob(j) {
 				failedJobs++
 			}
 		}
@@ -206,16 +206,24 @@ func (m *tuiModel) View() tea.View {
 			if len(lines) > 0 && lines[len(lines)-1] != "" {
 				add("")
 			}
-			add("  " + th.rule(width-4, "JOBS"))
+			add("  " + th.fg(th.accent).Bold(true).Render(m.jobFilterLabel()))
+			if v := m.jobView(); v != nil && (v.query != "" || m.jobSearch) {
+				add("  " + muted.Render("Find job: ") + safe(v.query))
+			}
+			visibleJobs := m.focusJobs()
+			if len(d.Jobs) > 0 && len(visibleJobs) == 0 {
+				focusLine = len(lines)
+				add("  " + muted.Render("No jobs match. Esc clears search; f changes filter."))
+			}
 			if len(d.Jobs) == 0 {
 				add("  " + muted.Render("No jobs reported yet."))
 			}
 			nameW := 0
-			for _, j := range d.Jobs {
+			for _, j := range visibleJobs {
 				nameW = max(nameW, lipgloss.Width(safe(j.Name)))
 			}
 			nameW = min(nameW, max(10, width-24))
-			for ji, j := range orderJobs(d.Jobs) {
+			for ji, j := range visibleJobs {
 				jc := th.stateColor(j.Status, j.Conclusion)
 				name := ansi.Truncate(safe(j.Name), nameW, "…")
 				name += strings.Repeat(" ", max(0, nameW-lipgloss.Width(name)))
@@ -390,11 +398,18 @@ func (m *tuiModel) logsAvailable(r model.Run) bool {
 }
 
 func (m *tuiModel) footer(runs []model.Run) string {
+	if m.jobSearch {
+		q := ""
+		if v := m.jobView(); v != nil {
+			q = v.query
+		}
+		return m.th.fg(m.th.accent).Bold(true).Render(" jobs> ") + safe(q) + "▏  enter apply · esc cancel · ctrl+u clear"
+	}
 	pairs := [][2]string{{"q", "quit"}, {"?", "keys"}}
 	if m.selected < len(runs) {
 		r := runs[m.selected]
 		jobs := m.focusJobs()
-		if len(jobs) > 0 && jobHasFailureLog(jobs[min(m.focus, len(jobs)-1)]) || len(jobs) == 0 && m.logsAvailable(r) {
+		if len(jobs) > 0 && jobHasFailureLog(jobs[min(m.focus, len(jobs)-1)]) || len(jobs) == 0 && len(m.allJobs()) == 0 && m.logsAvailable(r) {
 			pairs = append(pairs, [2]string{"enter", "open log"})
 		}
 		if len(jobs) > 1 {
@@ -404,7 +419,7 @@ func (m *tuiModel) footer(runs []model.Run) string {
 			pairs = append(pairs, [2]string{"←→", "run"})
 		}
 		if m.logsAvailable(r) {
-			pairs = append(pairs, [2]string{"/", "search"})
+			pairs = append(pairs, [2]string{"/", "logs"})
 		}
 		if m.rangeAvailable(r) {
 			pairs = append(pairs, [2]string{"c", "range"})
@@ -420,6 +435,9 @@ func (m *tuiModel) footer(runs []model.Run) string {
 		pairs = append(pairs, [2]string{"pgup", "scroll"})
 	case m.scroll < m.maxScroll:
 		pairs = append(pairs, [2]string{"pgdn", "more"})
+	}
+	if len(m.allJobs()) > 0 {
+		pairs = append(pairs, [2]string{"f", "filter"}, [2]string{"s", "find job"})
 	}
 	suffix := "   ⟳ auto-refresh"
 	if m.opts.demo {

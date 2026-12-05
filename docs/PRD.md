@@ -174,6 +174,7 @@ gh relay watch <run-id> --format ndjson
 ```
 
 - `←/→`: move between runs; evidence updates with the selection. (Shipped later: `↑/↓` moves job focus and `enter` opens its log.)
+- Shipped job-list DX: show failed jobs by default when failures exist (including failed steps of running jobs), otherwise all jobs. `f` toggles Failed/All; `s` searches job names case-insensitively. Matching/total counts and the active mode are visible. `Enter` applies the query, then `Enter` opens the focused job; `Esc` cancels editing or clears an applied query. `Ctrl+U` clears the draft. Mode/query/focus stay with each run attempt; filtering never changes evidence or JSON/brief output. `/` remains log-content search.
 - `/`: search the logs fetched so far; partial logs state the searched range. `Enter` / `Shift+Enter` move between matches. "No matches" is distinct from "nothing to search".
 - `o`: open the selection on GitHub. `q`: quit.
 - When stdout is not a terminal, never start the TUI. Default to concise plain text; structured output requires `--json`.

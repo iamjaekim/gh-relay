@@ -30,6 +30,10 @@ type snapshotMsg struct {
 type tickMsg struct{ generation uint64 }
 type browserMsg struct{ err error }
 type tuiModel struct {
+	jobViews          map[string]*jobViewState
+	jobSearch         bool
+	jobQueryBefore    string
+	jobSearchKey      string
 	session           *tuiSession
 	detailBusy        bool
 	revision          uint64
@@ -159,8 +163,16 @@ func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, tea.Batch(m.nextDetail(), tea.Batch(m.attributionCmds()...))
 	case attrMsg:
 		m.applyAttr(x)
+	case tea.PasteMsg:
+		if m.jobSearch && m.lv == nil && m.rv == nil && !m.help {
+			m.appendJobQuery(x.Content)
+		}
+		return m, nil
 	case tea.KeyPressMsg:
 		m.flash = ""
+		if m.jobSearch && m.lv == nil && m.rv == nil && !m.help {
+			return m.updateJobSearch(x)
+		}
 		if m.help {
 			return m.updateHelp(x)
 		}
@@ -186,6 +198,7 @@ func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			if m.selected < len(rs) {
 				old = rs[m.selected].ID
 			}
+			m.rememberJobFocus()
 			m.revision++
 			m.data = x.data
 			m.seedLogs()
@@ -202,7 +215,8 @@ func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			if !kept {
 				m.focus = 0
 			}
-			m.focus = min(m.focus, max(0, len(m.focusJobs())-1))
+			m.restoreJobFocus()
+			m.pruneJobViews()
 		}
 		if m.opts.demo {
 			return m, nil
@@ -210,7 +224,7 @@ func (m *tuiModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		var attrCmds []tea.Cmd
 		attrCmds = append(attrCmds, m.nextDetail())
 		if x.err == nil {
-			attrCmds = m.attributionCmds()
+			attrCmds = append(attrCmds, m.attributionCmds()...)
 			if cmd := m.loadSelectionIfNeeded(); cmd != nil {
 				return m, tea.Batch(append(attrCmds, cmd)...)
 			}

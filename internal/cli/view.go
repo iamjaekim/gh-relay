@@ -146,15 +146,26 @@ func (m *tuiModel) View() tea.View {
 				where = th.fg(th.accent).Bold(true).Render("Look here first: ") + where
 			}
 			body := []string{spread(ansi.Truncate(where, max(4, inner-lipgloss.Width(th.meter(string(ev.Strength)))-1), "…"), th.meter(string(ev.Strength)), inner)}
-			for _, l := range strings.Split(ansi.Wrap(safe(ev.Primary.Text), inner, ""), "\n") {
+			textLines := strings.Split(ansi.Wrap(safe(ev.Primary.Text), inner, ""), "\n")
+			limit := m.evidenceLineBudget()
+			shown := textLines
+			if len(textLines) > limit {
+				shown = textLines[:limit]
+			}
+			for _, l := range shown {
 				body = append(body, lipgloss.NewStyle().Bold(true).Foreground(th.text).Render(l))
+			}
+			if hidden := len(textLines) - len(shown); hidden > 0 {
+				body = append(body, th.fg(th.info).Render(fmt.Sprintf("… %d more line(s) · enter shows the full log", hidden)))
 			}
 			why := fmt.Sprintf("line %d of the %s log · %s", ev.Primary.Line, safe(ev.Primary.Source), safe(ev.Reason))
 			if ev.Coverage != "" && ev.Coverage != "full" {
 				why += " · " + safe(ev.Coverage) + " log coverage"
 			}
 			wrapped := strings.Split(ansi.Wrap(why, inner, ""), "\n")
-			if len(wrapped) > 2 {
+			if m.compactScreen() && len(wrapped) > 1 {
+				wrapped = []string{ansi.Truncate(strings.Join(wrapped, " "), inner, "…")}
+			} else if len(wrapped) > 2 {
 				wrapped = append(wrapped[:1], ansi.Truncate(strings.Join(wrapped[1:], " "), inner, "…"))
 			}
 			for _, l := range wrapped {
@@ -442,9 +453,6 @@ func (m *tuiModel) footer(runs []model.Run) string {
 	case m.scroll < m.maxScroll:
 		pairs = append(pairs, [2]string{"pgdn", "more"})
 	}
-	if len(m.allJobs()) > 0 {
-		pairs = append(pairs, [2]string{"f", "filter"}, [2]string{"s", "find job"})
-	}
 	suffix := "   ⟳ auto-refresh"
 	if m.opts.demo {
 		suffix = "   DEMO · offline sample"
@@ -454,4 +462,22 @@ func (m *tuiModel) footer(runs []model.Run) string {
 		s += m.th.fg(m.th.faint).Render(" · no run to open")
 	}
 	return s
+}
+
+// compactScreen is true when the first screen cannot afford a tall evidence card.
+func (m *tuiModel) compactScreen() bool { return m.height > 0 && m.height <= 30 }
+
+// evidenceLineBudget bounds the wrapped evidence text so the job list, focus and
+// filter stay on the first screen. The full line is one enter away.
+func (m *tuiModel) evidenceLineBudget() int {
+	switch {
+	case m.height <= 0:
+		return 4
+	case m.height <= 26:
+		return 2
+	case m.height <= 34:
+		return 3
+	default:
+		return 6
+	}
 }

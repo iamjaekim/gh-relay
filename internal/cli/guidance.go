@@ -133,7 +133,11 @@ func (m *tuiModel) nextSteps(r model.Run, ev *model.Evidence, add func(string)) 
 		return
 	}
 	add("  " + th.rule(max(4, m.contentWidth()-4), "NEXT"))
-	for _, s := range steps[:min(3, len(steps))] {
+	maxSteps := 3
+	if m.compactScreen() {
+		maxSteps = 2
+	}
+	for _, s := range steps[:min(maxSteps, len(steps))] {
 		k := key.Render(s[0])
 		add("  " + k + strings.Repeat(" ", max(1, 7-lipgloss.Width(k))) + s[1])
 	}

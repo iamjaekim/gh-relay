@@ -39,6 +39,12 @@ var (
 	reNumber     = regexp.MustCompile(`\d+(\.\d+)?`)
 	reQuoted     = regexp.MustCompile("`[^`]*`")
 	reHex        = regexp.MustCompile(`\b[0-9a-f]{12,}\b`)
+	// CMake reports errors as a block: "CMake Error:" or "CMake Error at f:N (cmd):"
+	// followed by indented lines. The explanation often follows "failed with:".
+	reCMakeError = regexp.MustCompile(`^CMake Error( at \S+:\d+ \([^)]*\))?:\s*(.*)$`)
+	reCMakeEnd   = regexp.MustCompile(`^(CMake (Error|Warning)|CMake Generate step failed)`)
+	// CMake status lines can interleave with an error block (stdout vs stderr).
+	reCMakeStatus = regexp.MustCompile(`^-- `)
 )
 
 // rootCodes are analyzer codes that usually cause many follow-on errors.
@@ -145,6 +151,13 @@ func extract(lg model.Log) *scan {
 			s.summary = &model.Candidate{JobID: lg.JobID, Step: lg.Step, Source: lg.Source, Line: i + 1, Text: t, Kind: "summary", Count: 1, Reasons: []string{}}
 			continue
 		}
+		if m := reCMakeError.FindStringSubmatch(t); m != nil {
+			msg, block := cmakeBlock(lg.Lines, i, m[2])
+			if c := add(i, "tool_error", 85, msg); c != nil {
+				c.Context = block
+			}
+			continue
+		}
 		switch {
 		case reCompiler.MatchString(t):
 			add(i, "diagnostic", 90, t)
@@ -198,6 +211,10 @@ func extract(lg model.Log) *scan {
 			if _, ok := seen[signature(t)]; ok {
 				continue
 			}
+			if pathDump(t) {
+				add(i, "tail", 20, t)
+				continue
+			}
 			add(i, "tail", 45, t)
 		}
 	}
@@ -215,4 +232,47 @@ func paragraph(lines []string, i int) []string {
 		out = append([]string{t}, out...)
 	}
 	return out
+}
+
+// cmakeBlock returns a readable message for a CMake error block starting at i,
+// preferring the text after "failed with:", plus up to 6 short context lines.
+func cmakeBlock(lines []string, i int, inline string) (string, []string) {
+	var block []string
+	afterFailed, explanation := false, ""
+	for j := i + 1; j < len(lines) && j <= i+40; j++ {
+		t := strings.TrimSpace(lines[j])
+		if reCMakeEnd.MatchString(t) || reAnchor.MatchString(t) {
+			break
+		}
+		if t == "" || reCMakeStatus.MatchString(t) {
+			continue
+		}
+		if t == "failed with:" {
+			afterFailed = true
+			continue
+		}
+		if afterFailed && explanation == "" {
+			explanation = t
+		}
+		if len(block) < 6 {
+			if len(t) > 160 {
+				t = t[:157] + "..."
+			}
+			block = append(block, t)
+		}
+	}
+	switch {
+	case explanation != "":
+		return "CMake Error: failed with: " + explanation, block
+	case strings.TrimSpace(inline) != "":
+		return "CMake Error: " + strings.TrimSpace(inline), block
+	case len(block) > 0 && !pathDump(block[0]) && block[0] != "Running":
+		return "CMake Error: " + block[0], block
+	}
+	return "CMake Error", block
+}
+
+// pathDump is a long command line or file list: context, not an explanation.
+func pathDump(t string) bool {
+	return len(t) > 240 && strings.Count(t, "/") > 12
 }

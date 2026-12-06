@@ -1,0 +1,88 @@
+{
+  "schema_version": "0.1",
+  "target": {
+    "host": "github.com",
+    "owner": "fixture",
+    "repo": "llvm-libc-cmake-oom",
+    "sha": "33e6acb58b4546987d9b85aed60c1c5d5807fb24",
+    "source": "run_id",
+    "local": {
+      "in_repo": false,
+      "detached": false,
+      "dirty": false,
+      "unpushed": false,
+      "skip_ci": false
+    }
+  },
+  "verdict": "failed",
+  "runs": [
+    {
+      "id": 47582660750,
+      "run_number": 12082,
+      "attempt": 1,
+      "workflow": "LLVM-libc Pre-commit Fullbuild Tests",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "33e6acb58b4546987d9b85aed60c1c5d5807fb24",
+      "url": "https://github.com/llvm/llvm-project/actions/runs/47582660750",
+      "created_at": "2026-12-05T23:20:00Z"
+    }
+  ],
+  "unrelated_runs": [],
+  "other_checks": [],
+  "notes": [],
+  "evidence": [
+    {
+      "run_id": 47582660750,
+      "workflow": "LLVM-libc Pre-commit Fullbuild Tests",
+      "url": "https://github.com/llvm/llvm-project/actions/runs/47582660750",
+      "evidence": {
+        "primary": {
+          "job_id": 145870484493,
+          "job": "libc-fullbuild on baremetal-riscv32",
+          "step": 5,
+          "step_name": "Configure CMake",
+          "source": "step",
+          "line": 71,
+          "text": "CMake Error: failed with: not enough memory",
+          "context": [
+            "Running",
+            "'/usr/bin/ninja' '-C' '/__w/llvm-project/llvm-project/build' '-t' 'restat' 'build.ninja' '/__w/llvm-project/llvm-project/build/cmake_install.cmake' '/__w/llv...",
+            "not enough memory"
+          ],
+          "kind": "tool_error",
+          "count": 2,
+          "reasons": []
+        },
+        "supporting": [],
+        "strength": "high",
+        "reason": "the tool's error in the failed step",
+        "groups": [
+          {
+            "text": "CMake Error: failed with: not enough memory",
+            "jobs": [
+              "libc-fullbuild on baremetal-riscv32"
+            ]
+          }
+        ],
+        "demoted": [],
+        "tool_hints": [],
+        "external": [],
+        "coverage": "full",
+        "limits": [
+          "not compared with the last successful run yet"
+        ],
+        "other_candidates": 6
+      }
+    }
+  ],
+  "limits": [],
+  "budget": {
+    "max_lines": 200,
+    "max_bytes": 65536,
+    "truncated": false,
+    "compacted": false,
+    "omitted": []
+  }
+}

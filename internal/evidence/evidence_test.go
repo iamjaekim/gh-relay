@@ -178,3 +178,48 @@ func TestGateJobWithAnnotationIsDemoted(t *testing.T) {
 		t.Fatalf("primary %+v demoted %+v", ev.Primary, ev.Demoted)
 	}
 }
+
+func TestCMakeErrorBlockPrefersExplanationOverCommandDump(t *testing.T) {
+	dump := "'/usr/bin/ninja' '-C' '/w/build' '-t' 'restat' " + strings.Repeat("'/w/build/libc/src/x/cmake_install.cmake' ", 20)
+	lg := model.Log{Source: "step", JobID: 1, Step: 2, Complete: true, Lines: []string{
+		"-- LIBC_CONF_PRINTF_DISABLE_STRERROR: OFF",
+		"CMake Error:", "  Running", "", "   " + dump, "", "  failed with:", "", "   not enough memory", "",
+		"CMake Generate step failed.  Build files cannot be regenerated correctly.",
+		"##[error]Process completed with exit code 1.",
+	}}
+	jobs := []model.Job{{ID: 1, Name: "build", Status: "completed", Conclusion: "failure", Steps: []model.Step{{Number: 2, Name: "Configure", Status: "completed", Conclusion: "failure"}}}}
+	ev := Analyze(run(jobs, lg))
+	if ev.Primary == nil || !strings.Contains(ev.Primary.Text, "not enough memory") || strings.Contains(ev.Primary.Text, "ninja") {
+		t.Fatalf("primary = %+v", ev.Primary)
+	}
+	if len(ev.Primary.Context) == 0 {
+		t.Fatal("CMake block context missing")
+	}
+	for _, c := range ev.Primary.Context {
+		if len(c) > 160 {
+			t.Fatalf("context not bounded: %d", len(c))
+		}
+	}
+}
+
+func TestCMakeErrorAtUsesInlineMessage(t *testing.T) {
+	lg := model.Log{Source: "step", JobID: 1, Step: 2, Complete: true, Lines: []string{
+		"CMake Error at CMakeLists.txt:12 (find_package):", "  Could not find a package configuration file provided by \"Foo\".", "",
+		"-- Configuring incomplete, errors occurred!", "##[error]Process completed with exit code 1.",
+	}}
+	jobs := []model.Job{{ID: 1, Name: "build", Status: "completed", Conclusion: "failure", Steps: []model.Step{{Number: 2, Name: "Configure", Status: "completed", Conclusion: "failure"}}}}
+	ev := Analyze(run(jobs, lg))
+	if ev.Primary == nil || !strings.Contains(ev.Primary.Text, "Could not find a package configuration file") {
+		t.Fatalf("primary = %+v", ev.Primary)
+	}
+}
+
+func TestLongPathDumpTailIsNotHighStrength(t *testing.T) {
+	dump := "'/usr/bin/tool' " + strings.Repeat("'/w/build/a/b/c/file.cmake' ", 20)
+	lg := model.Log{Source: "step", JobID: 1, Step: 2, Complete: true, Lines: []string{dump, "##[error]Process completed with exit code 1."}}
+	jobs := []model.Job{{ID: 1, Name: "build", Status: "completed", Conclusion: "failure", Steps: []model.Step{{Number: 2, Name: "Configure", Status: "completed", Conclusion: "failure"}}}}
+	ev := Analyze(run(jobs, lg))
+	if ev.Strength == model.StrengthHigh {
+		t.Fatalf("path dump reported as HIGH: %+v %s", ev.Primary, ev.Reason)
+	}
+}

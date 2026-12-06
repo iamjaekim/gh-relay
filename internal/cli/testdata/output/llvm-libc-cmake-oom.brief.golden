@@ -1,0 +1,7 @@
+FAILED  fixture/llvm-libc-cmake-oom @ 33e6acb
+  ✗ LLVM-libc Pre-commit Fullbuild Tests #12082 (pull_request, failure)  https://github.com/llvm/llvm-project/actions/runs/47582660750
+
+  evidence [high] CMake Error: failed with: not enough memory
+    at   libc-fullbuild on baremetal-riscv32 › Configure CMake, step log line 71
+    why  the tool's error in the failed step
+    6 other candidate lines; see `gh relay logs 47582660750`

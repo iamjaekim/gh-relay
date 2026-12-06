@@ -1,0 +1,93 @@
+2026-12-05T23:30:26.2227407Z -- LIBC_CONF_MATH_USE_SYSTEM_FENV: OFF
+2026-12-05T23:30:26.2229110Z -- LIBC_CONF_PRINTF_DISABLE_FIXED_POINT: OFF
+2026-12-05T23:30:26.2229905Z -- LIBC_CONF_PRINTF_DISABLE_FLOAT: OFF
+2026-12-05T23:30:26.2230803Z -- LIBC_CONF_PRINTF_DISABLE_INDEX_MODE: OFF
+2026-12-05T23:30:26.2231498Z -- LIBC_CONF_PRINTF_DISABLE_STRERROR: OFF
+2026-12-05T23:30:26.2232031Z -- LIBC_CONF_PRINTF_DISABLE_WIDE: OFF
+2026-12-05T23:30:26.2233008Z -- LIBC_CONF_PRINTF_DISABLE_WRITE_INT: OFF
+2026-12-05T23:30:26.2233763Z -- LIBC_CONF_PRINTF_FLOAT_TO_STR_NO_SPECIALIZE_LD: OFF
+2026-12-05T23:30:26.2234493Z -- LIBC_CONF_PRINTF_FLOAT_TO_STR_USE_DYADIC_FLOAT: OFF
+2026-12-05T23:30:26.2235249Z -- LIBC_CONF_PRINTF_FLOAT_TO_STR_USE_FLOAT320: OFF
+2026-12-05T23:30:26.2236223Z -- LIBC_CONF_PRINTF_FLOAT_TO_STR_USE_MEGA_LONG_DOUBLE_TABLE: OFF
+2026-12-05T23:30:26.2236872Z -- LIBC_CONF_PRINTF_MODULAR: OFF
+2026-12-05T23:30:26.2237451Z -- LIBC_CONF_PRINTF_RUNTIME_DISPATCH: ON
+2026-12-05T23:30:26.2238147Z -- LIBC_COPT_PRINTF_DISABLE_BITINT: OFF
+2026-12-05T23:30:26.2239413Z -- LIBC_CONF_RAW_MUTEX_DEFAULT_SPIN_COUNT: 100
+2026-12-05T23:30:26.2240054Z -- LIBC_CONF_RWLOCK_DEFAULT_SPIN_COUNT: 100
+2026-12-05T23:30:26.2240979Z -- LIBC_CONF_TIMEOUT_ENSURE_MONOTONICITY: ON
+2026-12-05T23:30:26.2241873Z -- LIBC_CONF_QSORT_IMPL: LIBC_QSORT_QUICK_SORT
+2026-12-05T23:30:26.2242439Z -- LIBC_CONF_SCANF_DISABLE_FLOAT: OFF
+2026-12-05T23:30:26.2243253Z -- LIBC_CONF_SCANF_DISABLE_INDEX_MODE: OFF
+2026-12-05T23:30:26.2244401Z -- LIBC_CONF_SCANF_PROVIDE_ISOC99_ALIASES: OFF
+2026-12-05T23:30:26.2245167Z -- LIBC_CONF_SETJMP_AARCH64_RESTORE_PLATFORM_REGISTER: ON
+2026-12-05T23:30:26.2246022Z -- LIBC_CONF_STRTOFLOAT_DISABLE_CLINGER_FAST_PATH: OFF
+2026-12-05T23:30:26.2247726Z -- LIBC_CONF_STRTOFLOAT_DISABLE_EISEL_LEMIRE: OFF
+2026-12-05T23:30:26.2248981Z -- LIBC_CONF_STRTOFLOAT_DISABLE_SIMPLE_DECIMAL_CONVERSION: OFF
+2026-12-05T23:30:26.2249906Z -- LIBC_CONF_FIND_FIRST_CHARACTER_IMPL: element
+2026-12-05T23:30:26.2250781Z -- LIBC_CONF_MEMCPY_X86_USE_NTA_STORES: ON
+2026-12-05T23:30:26.2251627Z -- LIBC_CONF_MEMSET_X86_USE_SOFTWARE_PREFETCHING: OFF
+2026-12-05T23:30:26.2252834Z -- LIBC_CONF_STRCMP_IMPL: element
+2026-12-05T23:30:26.2253320Z -- LIBC_CONF_STRING_LENGTH_IMPL: element
+2026-12-05T23:30:26.2254055Z -- LIBC_CONF_USE_MEM_BUILTINS: OFF
+2026-12-05T23:30:26.2254833Z -- LIBC_CONF_THREAD_MODE: LIBC_THREAD_MODE_PLATFORM
+2026-12-05T23:30:26.2255423Z -- LIBC_CONF_WCTYPE_MODE: LIBC_WCTYPE_MODE_ASCII
+2026-12-05T23:30:26.2320689Z -- Writing config doc to /__w/llvm-project/llvm-project/build/libc/docs/configure.rst
+2026-12-05T23:30:26.2338899Z -- Overriding - LIBC_CONF_ENABLE_STRONG_STACK_PROTECTOR: OFF (Previous value: ON)
+2026-12-05T23:30:26.2340891Z -- Overriding - LIBC_CONF_CTYPE_SMALLER_ASCII: ON (Previous value: OFF)
+2026-12-05T23:30:26.2341933Z -- Overriding - LIBC_CONF_ERRNO_MODE: LIBC_ERRNO_MODE_EXTERNAL (Previous value: LIBC_ERRNO_MODE_DEFAULT)
+2026-12-05T23:30:26.2342942Z -- Overriding - LIBC_ADD_NULL_CHECKS: OFF (Previous value: ON)
+2026-12-05T23:30:26.2344717Z -- Overriding - LIBC_CONF_MATH_OPTIMIZATIONS: (LIBC_MATH_SKIP_ACCURATE_PASS | LIBC_MATH_SMALL_TABLES | LIBC_MATH_NO_ERRNO | LIBC_MATH_NO_EXCEPT | LIBC_MATH_INTERMEDIATE_COMP_IN_FLOAT | LIBC_MATH_ASSUME_ROUND_NEAREST_ONLY) (Previous value: 0)
+2026-12-05T23:30:26.2346646Z -- Overriding - LIBC_CONF_PRINTF_DISABLE_FIXED_POINT: ON (Previous value: OFF)
+2026-12-05T23:30:26.2347546Z -- Overriding - LIBC_CONF_PRINTF_DISABLE_FLOAT: ON (Previous value: OFF)
+2026-12-05T23:30:26.2348420Z -- Overriding - LIBC_CONF_PRINTF_DISABLE_INDEX_MODE: ON (Previous value: OFF)
+2026-12-05T23:30:26.2349655Z -- Overriding - LIBC_CONF_PRINTF_DISABLE_STRERROR: ON (Previous value: OFF)
+2026-12-05T23:30:26.2350510Z -- Overriding - LIBC_CONF_PRINTF_DISABLE_WIDE: ON (Previous value: OFF)
+2026-12-05T23:30:26.2351362Z -- Overriding - LIBC_CONF_PRINTF_DISABLE_WRITE_INT: ON (Previous value: OFF)
+2026-12-05T23:30:26.2352379Z -- Overriding - LIBC_CONF_PRINTF_FLOAT_TO_STR_USE_MEGA_LONG_DOUBLE_TABLE: OFF (Previous value: OFF)
+2026-12-05T23:30:26.2353381Z -- Overriding - LIBC_COPT_PRINTF_DISABLE_BITINT: ON (Previous value: OFF)
+2026-12-05T23:30:26.2354325Z -- Overriding - LIBC_CONF_QSORT_IMPL: LIBC_QSORT_HEAP_SORT (Previous value: LIBC_QSORT_QUICK_SORT)
+2026-12-05T23:30:26.2355293Z -- Overriding - LIBC_CONF_SCANF_DISABLE_FLOAT: ON (Previous value: OFF)
+2026-12-05T23:30:26.2356120Z -- Overriding - LIBC_CONF_SCANF_DISABLE_INDEX_MODE: ON (Previous value: OFF)
+2026-12-05T23:30:26.2357257Z -- Overriding - LIBC_CONF_STRTOFLOAT_DISABLE_CLINGER_FAST_PATH: ON (Previous value: OFF)
+2026-12-05T23:30:26.2358252Z -- Overriding - LIBC_CONF_STRTOFLOAT_DISABLE_EISEL_LEMIRE: ON (Previous value: OFF)
+2026-12-05T23:30:26.2359564Z -- Overriding - LIBC_CONF_THREAD_MODE: LIBC_THREAD_MODE_SINGLE (Previous value: LIBC_THREAD_MODE_PLATFORM)
+2026-12-05T23:30:26.2360596Z -- Set CPU features: 
+2026-12-05T23:30:27.1942932Z -- Compiler features available: builtin_isnan;cfloat128;cfloat16;ext_vector_type;fixed_point;float128;float16;stdc_fenv_access
+2026-12-05T23:30:27.1949758Z -- Performing Test LIBC_CC_SUPPORTS_PATTERN_INIT
+2026-12-05T23:30:27.2599737Z -- Performing Test LIBC_CC_SUPPORTS_PATTERN_INIT - Success
+2026-12-05T23:30:27.2606735Z -- Performing Test LIBC_CC_SUPPORTS_NOSTDLIBPP
+2026-12-05T23:30:27.3260223Z -- Performing Test LIBC_CC_SUPPORTS_NOSTDLIBPP - Success
+2026-12-05T23:30:27.3267668Z -- Performing Test LIBC_CC_SUPPORTS_NOSTDLIBINC
+2026-12-05T23:30:27.3934721Z -- Performing Test LIBC_CC_SUPPORTS_NOSTDLIBINC - Success
+2026-12-05T23:30:27.3946146Z -- Performing Test LIBC_CC_SUPPORTS_EXTRA_SEMI
+2026-12-05T23:30:27.4593064Z -- Performing Test LIBC_CC_SUPPORTS_EXTRA_SEMI - Success
+2026-12-05T23:30:27.9036405Z -- Skip libc.src.__support.time.* targets.
+2026-12-05T23:30:30.6305497Z -- Integration test for hdrgen added.
+2026-12-05T23:30:30.6333077Z CMake Warning at /__w/llvm-project/llvm-project/libc/startup/baremetal/CMakeLists.txt:57 (message):
+2026-12-05T23:30:30.6334393Z   Cannot build 'crt1.o' for riscv yet.
+2026-12-05T23:30:30.6334765Z 
+2026-12-05T23:30:30.6334772Z 
+2026-12-05T23:30:30.8106491Z -- Configuring done (6.3s)
+2026-12-05T23:31:07.9355482Z CMake Error:
+2026-12-05T23:31:07.9361787Z   Running
+2026-12-05T23:31:07.9362202Z -- Generating done (37.1s)
+2026-12-05T23:31:07.9363347Z 
+2026-12-05T23:31:07.9426670Z    '/usr/bin/ninja' '-C' '/__w/llvm-project/llvm-project/build' '-t' 'restat' 'build.ninja' '/__w/llvm-project/llvm-project/build/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/include/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/include/llvm-libc-macros/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/include/llvm-libc-macros/baremetal/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/include/llvm-libc-types/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/include/llvm-libc-types/riscv/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/include/llvm-libc-proxy/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/shared/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/config/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/hdr/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/hdr/types/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/hdr/func/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/CPP/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/macros/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/macros/properties/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/FPUtil/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/FPUtil/generic/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/OSUtil/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/OSUtil/baremetal/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/StringUtil/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/StringUtil/tables/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/GPU/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/RPC/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/net/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/threads/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/File/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/pwd/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/printf_core/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/printf_core/generic/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/HashTable/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/fixed_point/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/time/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/wchar/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/wctype/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/math/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/math/check/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/builtins/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/mathvec/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/__support/regex/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/arpa/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/arpa/inet/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/complex/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/complex/generic/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/ctype/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/dlfcn/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/errno/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/fenv/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/fnmatch/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/glob/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/inttypes/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/libgen/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/link/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/math/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/math/generic/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/net/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/net/if/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/netinet/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/netinet/ether/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/stdbit/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/stdfix/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/stdio/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/stdio/baremetal/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/stdio/generic/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/stdio/scanf_core/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/unistd/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/stdlib/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/stdlib/baremetal/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/string/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/string/memory_utils/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/strings/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/time/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/time/baremetal/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/time/strftime_core/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/wchar/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/wctype/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/mathvec/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/mathvec/generic/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/assert/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/assert/generic/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/compiler/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/compiler/generic/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/ifaddrs/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/langinfo/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/libintl/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/locale/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/netdb/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/nl_types/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/search/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/search/hsearch/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/regex/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/setjmp/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/setjmp/riscv/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/signal/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/spawn/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/threads/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/src/ucontext/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/utils/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/utils/hdrgen/cmake_install.cmake'
+2026-12-05T23:31:07.9454956Z 
+2026-12-05T23:31:07.9455052Z   failed with:
+2026-12-05T23:31:07.9455195Z 
+2026-12-05T23:31:07.9455281Z    not enough memory
+2026-12-05T23:31:07.9455423Z 
+2026-12-05T23:31:07.9455427Z 
+2026-12-05T23:31:07.9455513Z CMake Error:
+2026-12-05T23:31:07.9455708Z   Running
+2026-12-05T23:31:07.9455806Z 
+2026-12-05T23:31:07.9457517Z    '/usr/bin/ninja' '-C' '/__w/llvm-project/llvm-project/build' '-t' 'restat' '/__w/llvm-project/llvm-project/build/libc/startup/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/startup/baremetal/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/lib/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/benchmarks/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/docs/cmake_install.cmake' '/__w/llvm-project/llvm-project/build/libc/utils/hdrgen/CTestTestfile.cmake'
+2026-12-05T23:31:07.9459432Z 
+2026-12-05T23:31:07.9459510Z   failed with:
+2026-12-05T23:31:07.9459633Z 
+2026-12-05T23:31:07.9459714Z    not enough memory
+2026-12-05T23:31:07.9459846Z 
+2026-12-05T23:31:07.9459850Z 
+2026-12-05T23:31:07.9460064Z CMake Generate step failed.  Build files cannot be regenerated correctly.
+2026-12-05T23:31:09.8382892Z ##[error]Process completed with exit code 1.

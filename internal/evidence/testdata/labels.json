@@ -16,7 +16,7 @@
     "hint": "Try running `flutter pub get`"
   },
   "sample-ci6-analyzer": {
-    "primary": "error • The type 'dynamic' used in the 'for' loop must implement 'Iterable'",
+    "primary": "error \u2022 The type 'dynamic' used in the 'for' loop must implement 'Iterable'",
     "strength": "high",
     "demoted": [
       "CI result"
@@ -74,5 +74,9 @@
     "primary": "zz_dogfood_failure_test.go:10: dogfood: verdict count = 1, want 2",
     "strength": "high",
     "note": "Relay CI #4 dogfood run; v0 picked an ok package line before this fix"
+  },
+  "llvm-libc-cmake-oom": {
+    "primary": "CMake Error: failed with: not enough memory",
+    "strength": "high"
   }
 }

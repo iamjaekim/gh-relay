@@ -1,0 +1,66 @@
+{
+  "run": {
+    "id": 47582660750,
+    "run_number": 12082,
+    "attempt": 1,
+    "workflow": "LLVM-libc Pre-commit Fullbuild Tests",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "head_sha": "33e6acb58b4546987d9b85aed60c1c5d5807fb24",
+    "url": "https://github.com/llvm/llvm-project/actions/runs/47582660750",
+    "created_at": "2026-12-05T23:20:00Z"
+  },
+  "jobs": [
+    {
+      "id": 145870484493,
+      "run_id": 47582660750,
+      "attempt": 1,
+      "name": "libc-fullbuild on baremetal-riscv32",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/llvm/llvm-project/actions/runs/47582660750/job/145870484493",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Setup ccache",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Prepare build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Configure CMake",
+          "status": "completed",
+          "conclusion": "failure"
+        }
+      ]
+    }
+  ],
+  "logs": [
+    {
+      "source": "step",
+      "job_id": 145870484493,
+      "step": 5,
+      "complete": true
+    }
+  ],
+  "gaps": []
+}

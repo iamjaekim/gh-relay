@@ -8,3 +8,8 @@ build_runner, lockfile, Jest with an unreachable MongoDB, and a Dependabot updat
 with `web`, `api` and `mobile` projects. Names, paths, IDs, SHAs and timestamps are made up.
 
 `gh-relay-go-test-failure` is a recorded run of Relay's own CI.
+
+`llvm-libc-cmake-oom` is a bounded excerpt (93 lines) of the public step log of
+[llvm/llvm-project run 47582660750](https://github.com/llvm/llvm-project/actions/runs/47582660750),
+job 145870484493, step 5 "Configure CMake" (Apache-2.0 WITH LLVM-exception). It checks that the
+`failed with:` explanation of a CMake error block outranks the long ninja command printed inside it.

@@ -15,6 +15,7 @@ import (
 
 func sampleTUI() *tuiModel {
 	m := newTUIModel(options{}, fakeDeps("t"))
+	m.details = true // legacy assertions exercise the expanded overview
 	m.loaded = true
 	m.loading = false
 	m.data = tuiData{out: Output{Resolution: model.Resolution{Target: model.Target{Owner: "octo", Repo: "app", SHA: "abcdef12345", Branch: "feature"}, Verdict: model.VerdictFailed, Runs: []model.Run{{ID: 4, Number: 30, Attempt: 1, Workflow: "CI", Status: "completed", Conclusion: "failure", URL: "https://github.com/octo/app/actions/runs/4"}, {ID: 3, Number: 29, Attempt: 1, Workflow: "build", Status: "completed", Conclusion: "success"}}, OtherChecks: []model.Check{{Name: "Security", State: "failure", URL: "https://github.com/octo/app"}}}, Evidence: []model.RunEvidence{{RunID: 4, Evidence: model.Evidence{Strength: model.StrengthMedium, Coverage: "full", Reason: "specific failure", Primary: &model.Candidate{Job: "Backend", StepName: "Test", Text: "MongoServerSelectionError: missing driver", Source: "step", Line: 13}}}}}, details: map[int64]model.RunData{4: {Jobs: []model.Job{{Name: "Backend", Status: "completed", Conclusion: "failure", Steps: []model.Step{{Name: "Test", Status: "completed", Conclusion: "failure"}}}}}}, errors: map[int64]string{}}

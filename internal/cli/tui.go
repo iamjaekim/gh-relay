@@ -65,6 +65,7 @@ type tuiModel struct {
 	focus       int
 	followFocus bool
 	help        bool
+	details     bool // opt-in expanded overview
 	flash       string
 }
 
@@ -110,6 +111,7 @@ func newTUIModel(opts options, deps Deps) *tuiModel {
 		m.open = nil
 		m.data = demoSnapshot().data
 		m.loaded, m.loading = true, false
+		m.restoreJobFocus()
 		for id, data := range m.data.details {
 			m.logs[id] = buildLogSet(data)
 		}

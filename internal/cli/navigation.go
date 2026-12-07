@@ -98,6 +98,10 @@ func (m *tuiModel) openFocused() tea.Cmd {
 
 func (m *tuiModel) updateOverview(x tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	switch x.String() {
+	case "d":
+		m.details = !m.details
+		m.scroll = 0
+		m.followFocus = true
 	case "y":
 		m.openShare()
 		return m, nil
@@ -149,6 +153,9 @@ func (m *tuiModel) updateOverview(x tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	case "esc":
 		if v := m.jobView(); v != nil && v.query != "" {
 			m.changeJobQuery("")
+		} else if m.details {
+			m.details = false
+			m.scroll = 0
 		} else {
 			m.flash = "Press q to quit."
 		}
@@ -169,6 +176,7 @@ func (m *tuiModel) updateHelp(x tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 var helpRows = [][3]string{
 	{"", "FIRST SCREEN", ""},
 	{"↑ ↓", "j k", "move between jobs"},
+	{"d", "", "show or hide run details"},
 	{"enter", "", "open the highlighted job's log"},
 	{"← →", "[ ]", "switch run on this commit"},
 	{"f", "", "toggle failed / all jobs"},

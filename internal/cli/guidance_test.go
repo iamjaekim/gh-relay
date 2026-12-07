@@ -14,6 +14,7 @@ func plainScreen(m *tuiModel) string { return ansi.Strip(m.View().Content) }
 
 func TestFirstScreenSaysWhatWhereNext(t *testing.T) {
 	m := newTUIModel(options{demo: true}, offlineDeps(t))
+	m.details = true // legacy guidance moves to expanded details
 	m.width, m.height = 80, 24
 	v := plainScreen(m)
 	for _, want := range []string{"CI #30 failed", "Look here first: API (test) › Test", "MongoServerSelectionError", "line 9 of the step log", "NEXT", "enter  read the full log at this line", "c      see what changed since CI #24"} {

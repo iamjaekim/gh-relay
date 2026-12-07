@@ -1,11 +1,13 @@
 package ghapi
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/cli/go-gh/v2/pkg/api"
 )
@@ -21,6 +23,7 @@ const (
 	KindNoAccess    ErrorKind = "no_access"    // 401/403 without a more specific reason
 	KindSSORequired ErrorKind = "sso_required" // token not authorized for the org's SAML SSO
 	KindRateLimited ErrorKind = "rate_limited"
+	KindTimeout     ErrorKind = "timeout"
 	KindNetwork     ErrorKind = "network"
 	KindOther       ErrorKind = "other"
 )
@@ -77,6 +80,8 @@ type Raw struct {
 	Authed   *http.Client // adds GitHub auth
 	Anon     *http.Client // no credentials
 	MaxBytes int64
+	// Timeout covers the API request, redirect and complete download together. Zero uses RequestTimeout.
+	Timeout time.Duration
 }
 
 // APIBase returns the REST root for a host.
@@ -102,16 +107,22 @@ func NewRaw(host string) (*Raw, error) {
 
 // Download fetches path (relative to the API root) and returns the body.
 func (r *Raw) Download(path string) ([]byte, error) {
+	timeout := r.Timeout
+	if timeout <= 0 {
+		timeout = RequestTimeout
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	defer cancel()
 	authed := *r.Authed
 	authed.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
-	req, err := http.NewRequest(http.MethodGet, r.Base+path, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, r.Base+path, nil)
 	if err != nil {
 		return nil, err
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
 	resp, err := authed.Do(req)
 	if err != nil {
-		return nil, &Error{Kind: KindNetwork, Path: path, Hint: "network error talking to GitHub"}
+		return nil, downloadError(ctx, path)
 	}
 	defer resp.Body.Close()
 	switch {
@@ -120,28 +131,28 @@ func (r *Raw) Download(path string) ([]byte, error) {
 		if loc == "" {
 			return nil, &Error{Kind: KindOther, Status: resp.StatusCode, Path: path, Hint: "redirect without location"}
 		}
-		return r.fetchSigned(loc, path)
+		return r.fetchSigned(ctx, loc, path)
 	case resp.StatusCode == http.StatusOK:
-		return r.read(resp.Body)
+		return r.readLog(ctx, resp.Body, path)
 	}
 	return nil, classify(resp, path)
 }
 
-func (r *Raw) fetchSigned(loc, path string) ([]byte, error) {
-	req, err := http.NewRequest(http.MethodGet, loc, nil)
+func (r *Raw) fetchSigned(ctx context.Context, loc, path string) ([]byte, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, loc, nil)
 	if err != nil {
 		return nil, &Error{Kind: KindOther, Path: path, Hint: "bad download location"}
 	}
 	resp, err := r.Anon.Do(req)
 	if err != nil {
-		return nil, &Error{Kind: KindNetwork, Path: path, Hint: "network error downloading the log"}
+		return nil, downloadError(ctx, path)
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
 		// The storage host answers 404 when a job log is not assembled yet.
 		return nil, classify(resp, path)
 	}
-	return r.read(resp.Body)
+	return r.readLog(ctx, resp.Body, path)
 }
 
 func (r *Raw) read(body io.Reader) ([]byte, error) {
@@ -150,4 +161,19 @@ func (r *Raw) read(body io.Reader) ([]byte, error) {
 		max = MaxDownload
 	}
 	return io.ReadAll(io.LimitReader(body, max))
+}
+
+// Never expose a signed URL or return a partial body as complete evidence.
+func downloadError(ctx context.Context, path string) *Error {
+	if ctx.Err() == context.DeadlineExceeded {
+		return &Error{Kind: KindTimeout, Path: path, Hint: "log request timed out; retry or open this run on GitHub"}
+	}
+	return &Error{Kind: KindNetwork, Path: path, Hint: "network error downloading the log"}
+}
+func (r *Raw) readLog(ctx context.Context, body io.Reader, path string) ([]byte, error) {
+	b, err := r.read(body)
+	if err != nil {
+		return nil, downloadError(ctx, path)
+	}
+	return b, nil
 }

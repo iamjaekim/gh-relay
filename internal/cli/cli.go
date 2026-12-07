@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"strings"
+	"time"
 
 	"github.com/cli/go-gh/v2/pkg/repository"
 	"github.com/spf13/cobra"
@@ -131,6 +132,8 @@ func run(args []string, stdout, stderr io.Writer, deps Deps) int {
 			if !opts.json && !opts.brief && !opts.share && !opts.exitStatus && isTTY(stdout) {
 				return startTUI(opts, stdout, deps)
 			}
+			stop := startProgress(stderr, !opts.demo && isTTY(stderr), 3*time.Second)
+			defer stop()
 			return root(opts, stdout, deps)
 		},
 	}
@@ -249,7 +252,7 @@ func collectOutput(opts options, deps Deps) (Output, error) {
 		if err != nil {
 			return Output{}, &exitError{ExitError, err}
 		}
-		evs = analyzeFailures(&fetch.Fetcher{API: client, Raw: raw, Owner: repo.Owner, Repo: repo.Repo}, res.Runs)
+		evs = analyzeFailures(&fetch.Fetcher{API: client, Raw: raw, Owner: repo.Owner, Repo: repo.Repo, Parallelism: 4}, res.Runs)
 	}
 	out := Output{SchemaVersion: SchemaVersion, Resolution: res, Evidence: evs, Limits: []string{}}
 	failedRuns := 0

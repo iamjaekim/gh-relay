@@ -27,6 +27,9 @@ func (m *tuiModel) View() tea.View {
 	if m.lv != nil {
 		return m.logView()
 	}
+	if m.loaded && !(m.err != "" && m.data.out.Target.Repo == "") && !m.details {
+		return m.simpleView()
+	}
 	th := m.th
 	fullWidth := m.width
 	if fullWidth < 1 {
@@ -422,7 +425,7 @@ func (m *tuiModel) footer(runs []model.Run) string {
 		}
 		return m.th.fg(m.th.accent).Bold(true).Render(" jobs> ") + safe(q) + "▏  enter apply · esc cancel · ctrl+u clear"
 	}
-	pairs := [][2]string{{"q", "quit"}, {"?", "keys"}}
+	pairs := [][2]string{{"d", "simple"}, {"q", "quit"}, {"?", "keys"}}
 	if m.selected < len(runs) {
 		r := runs[m.selected]
 		jobs := m.focusJobs()
@@ -435,13 +438,13 @@ func (m *tuiModel) footer(runs []model.Run) string {
 		if len(runs) > 1 {
 			pairs = append(pairs, [2]string{"←→", "run"})
 		}
-		if m.logsAvailable(r) {
+		if m.logsAvailable(r) && m.maxScroll == 0 {
 			pairs = append(pairs, [2]string{"/", "logs"})
 		}
 		if m.rangeAvailable(r) {
 			pairs = append(pairs, [2]string{"c", "range"})
 		}
-		if r.ID > 0 && !m.opts.demo {
+		if r.ID > 0 && !m.opts.demo && m.maxScroll == 0 {
 			pairs = append(pairs, [2]string{"o", "GitHub"})
 		}
 	}

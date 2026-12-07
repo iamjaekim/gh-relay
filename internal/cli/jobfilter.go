@@ -100,6 +100,22 @@ func (m *tuiModel) restoreJobFocus() {
 	if v == nil {
 		return
 	}
+	// On first load, Enter should open the suggested failure's job. Once
+	// the user has chosen a job, preserve their selection across refreshes.
+	if v.focusedID == 0 {
+		rs := m.runs()
+		if m.selected < len(rs) {
+			if p := m.primaryFor(rs[m.selected].ID); p != nil && p.JobID != 0 {
+				for i, j := range js {
+					if j.ID == p.JobID {
+						m.focus = i
+						v.focusedID = j.ID
+						return
+					}
+				}
+			}
+		}
+	}
 	for i, j := range js {
 		if j.ID == v.focusedID {
 			m.focus = i

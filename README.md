@@ -10,7 +10,7 @@ Relay is a GitHub CLI extension (`gh relay`) that takes you from "my CI is red" 
 
 A silent recording of Relay's offline demo. All repository names, logs and history shown are synthetic. The failure-strength label describes the evidence, not the probability of a root cause.
 
-Try it after installing: `gh relay --demo`. New in **v0.3.0**: job filtering/search, share-summary preview/copy, direct PR inspection, and faster first evidence ([notes](docs/releases/v0.3.0.md)). **v0.3.1** keeps the job list visible on small terminals and leads CMake failures with their explanation ([notes](docs/releases/v0.3.1.md)).
+Try it after installing: `gh relay --demo`. New in **v0.3.0**: job filtering/search, share-summary preview/copy, direct PR inspection, and faster first evidence ([notes](docs/releases/v0.3.0.md)). **v0.3.2** adds time-limited network requests and parallel CLI log collection ([notes](docs/releases/v0.3.2.md)); v0.3.1 fixed small-terminal layout and CMake evidence ([notes](docs/releases/v0.3.1.md)).
 
 ## Install
 

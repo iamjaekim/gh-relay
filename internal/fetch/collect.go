@@ -5,8 +5,8 @@ import (
 	"sync"
 )
 
-// Collect fetches failure logs in stable job/step order. TUI callers can opt
-// into bounded parallel downloads and a visible cap; CLI callers keep full coverage.
+// Collect fetches failure logs in stable job/step order. Callers can opt
+// into bounded parallel downloads and an optional visible coverage cap.
 func (f *Fetcher) Collect(run model.Run) (model.RunData, error) {
 	data := model.RunData{Run: run, Logs: []model.Log{}, Gaps: []model.LogGap{}}
 	jobs, err := f.Jobs(run.ID, run.Attempt)

@@ -4,7 +4,11 @@ package ghapi
 
 import (
 	"github.com/cli/go-gh/v2/pkg/api"
+	"time"
 )
+
+// RequestTimeout bounds one REST request, including its response body.
+const RequestTimeout = 20 * time.Second
 
 // Getter decodes a JSON REST response for a path relative to the API root.
 type Getter interface {
@@ -13,5 +17,5 @@ type Getter interface {
 
 // New returns a REST client for host using the gh CLI's credentials.
 func New(host string) (*api.RESTClient, error) {
-	return api.NewRESTClient(api.ClientOptions{Host: host})
+	return api.NewRESTClient(api.ClientOptions{Host: host, Timeout: RequestTimeout})
 }

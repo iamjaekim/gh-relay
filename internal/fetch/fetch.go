@@ -28,7 +28,8 @@ type Fetcher struct {
 	Raw   Downloader
 	Owner string
 	Repo  string
-	// Parallelism and MaxLogs are opt-in TUI bounds. Zero preserves the CLI contract.
+	// Parallelism bounds concurrent downloads; MaxLogs optionally caps coverage.
+	// Zero MaxLogs keeps all failed logs.
 	Parallelism int
 	MaxLogs     int
 }
@@ -101,10 +102,16 @@ func (f *Fetcher) StepLog(job model.Job, step model.Step) (*model.Log, *model.Lo
 		return &model.Log{Source: "step", JobID: job.ID, Step: step.Number, Lines: Lines(body), Complete: len(body) < ghapiMax()}, nil
 	}
 	firstErr := err
+	// A timed-out download must not multiply into job/archive downloads.
+	if ghapi.KindOf(err) == ghapi.KindTimeout {
+		return nil, gapFor(job.ID, step.Number, err)
+	}
 	if job.Status == "completed" {
 		if lg, gap := f.JobLog(job); gap == nil {
 			lg.Note = fmt.Sprintf("step %d log unavailable (%s); showing the whole job log", step.Number, ghapi.KindOf(firstErr))
 			return lg, nil
+		} else if gap.Reason == string(ghapi.KindTimeout) {
+			return nil, &model.LogGap{JobID: job.ID, Step: step.Number, Reason: gap.Reason, Detail: gap.Detail}
 		}
 		if lg := f.fromArchive(job, step); lg != nil {
 			return lg, nil
